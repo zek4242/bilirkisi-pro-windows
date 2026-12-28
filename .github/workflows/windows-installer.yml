@@ -25,16 +25,23 @@ jobs:
       - name: Verify installer and calculate SHA256
         shell: pwsh
         run: |
-          $exe = Resolve-Path ".\BilirkisiPro_Kurulum.exe"
+          $exe = Resolve-Path ".\\BilirkisiPro_Kurulum.exe"
           $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash
-          "$hash  BilirkisiPro_Kurulum.exe" | Set-Content -Encoding ascii ".\BilirkisiPro_Kurulum.exe.sha256"
+          "$hash  BilirkisiPro_Kurulum.exe" | Set-Content -Encoding ascii ".\\BilirkisiPro_Kurulum.exe.sha256"
           Get-Item $exe | Format-List Name,Length,LastWriteTime
-          Get-Content ".\BilirkisiPro_Kurulum.exe.sha256"
+          Get-Content ".\\BilirkisiPro_Kurulum.exe.sha256"
 
-      - name: Publish single EXE as downloadable build artifact
+      - name: Read product version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw ".\\VERSION.txt").Trim()
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Publish EXE as downloadable build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BilirkisiPro_Kurulum_v3.6.10
+          name: BilirkisiPro_Kurulum_v${{ steps.version.outputs.version }}
           path: |
             BilirkisiPro_Kurulum.exe
             BilirkisiPro_Kurulum.exe.sha256

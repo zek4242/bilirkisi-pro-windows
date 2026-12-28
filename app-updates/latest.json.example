@@ -1,0 +1,6 @@
+{
+  "latest_version": "3.6.11",
+  "download_url": "https://dghbtucsyygbhyronnzj.supabase.co/storage/v1/object/public/app-updates/BilirkisiPro_Kurulum_v3.6.11.exe",
+  "sha256": "REPLACE_WITH_THE_REAL_EXE_SHA256",
+  "notes": "Ayarlar bölümüne Sürümü kontrol et özelliği eklendi. Güncelleme kontrolü ve sürüm bilgisi iyileştirildi."
+}
