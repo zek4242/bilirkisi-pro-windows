@@ -1,0 +1,22 @@
+BİLİRKİŞİ PRO - v2.7.8 Mesajlaşma Ekranı Kompaktlaştırma
+
+Yapılan arayüz düzenlemeleri:
+- Mesajlaşma penceresi varsayılan boyutu 1320x820 yerine 1200x760 yapıldı.
+- Minimum pencere boyutu 960x600 olarak ayarlandı.
+- Sol sohbet listesi 350 px yerine 310 px genişliğe alındı.
+- Emoji paneli 370 px yerine 300 px genişliğe ve 245 px maksimum yüksekliğe düşürüldü.
+- Emoji düğmeleri 42x42 yerine 34x34 yapıldı.
+- Mesaj balonlarının azami genişliği 560 px yerine 480 px yapıldı.
+- Mesaj yazma alanı, gönder düğmesi ve kenar boşlukları kompaktlaştırıldı.
+
+Not: Kaynak dosya düzenlendi ve paketlendi. Bu ortamda Windows WPF derlemesi çalıştırılamadığı için gerçek Windows derleme testi yapılmış değildir. DERLE.bat ile Windows üzerinde derlenmelidir.
+
+
+v2.8.0 - ÜYE YÖNETİMİ VE MESAJLARIM DÜZELTMESİ
+- Üyeler sekmesindeki sayfa altına taşan sabit şifre sıfırlama kartı kaldırıldı.
+- Üye tablosunda satıra sağ tıklama menüsü eklendi: "Rolü Değiştir" ve "Şifre Sıfırla".
+- Rol değiştirme küçük ayrı pencerede yapılır; 74835 Pro Yönetici rolü korunur ve açık Pro Yönetici hesabının rolü düşürülemez.
+- Şifre sıfırlama küçük ayrı pencerede geçici şifre isteyerek yapılır; en az 8 karakter kontrolü, onay ve must_change_password=1 uygulanır.
+- Pro Yönetici dahil tüm roller için sol menüde Mesajlarım düğmesi görünür tutulur.
+- Mevcut kullanıcılar, roller, dosyalar ve mesaj geçmişi korunur.
+- Kaynak kodu bu ortamda Windows WPF derleyicisi bulunmadığından derlenememiştir; Windows x64 üzerinde DERLE.bat ile test edilmelidir.

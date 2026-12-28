@@ -1,0 +1,18 @@
+BILIRKISI PRO 124 - v2.8.7
+MESAJ ARAMA, DUYURULAR AYRIMI VE GONDEREN KIMLIGI DUZELTMESI
+
+Bu paket v2.8.6 kaynak paketi temel alinarak hazirlanmistir.
+
+1) Mesajlasma basligindaki buyutec artik islevseldir. Acilan arama alani secili sohbet/duyuru iceriginde gonderen, sicil, konu ve mesaj metnini arar; bulunan mesaji vurgular ve gorunur alana getirir.
+2) Basliktaki uc nokta menusu islevseldir: Sohbetleri yenile ve Mesajlasmayi kapat secenekleri eklendi.
+3) Toplu bildirimler Sohbetler listesinden ayrildi. Sohbetler ve Duyurular sekmeleri birbirinden bagimsiz filtrelenir. Duyurular sekmesi standart uyeler dahil tum kullanicilarda gorunur.
+4) Broadcast kayitlari hem gonderen hem alici tarafinda Duyurular sekmesinde listelenir; normal kisi sohbetlerine karismaz.
+5) Mesaj balonlarinda artik gonderen ve alici adlari birlikte tekrar edilmez. Her balonda yalnizca gercek gonderenin adi ve sicili gosterilir.
+6) Duyuru balonlarinda da yalnizca duyuruyu gonderen kullanicinin adi ve sicili gosterilir; alici adlari uzun bir metin halinde tekrarlanmaz.
+7) Yeni Mesaj alici listesinde sicil numarasinin yaninda ad soyad da gosterilir; secim ve kayit sicil numarasi uzerinden yapilir.
+8) Mevcut emoji varliklari, mesaj silme/kopyalama menuleri ve mevcut veritabani semasi korunmustur.
+
+DOGRULAMA NOTU:
+- Kaynak kodu statik olarak kontrol edildi; arsiv butunlugu dogrulanacak.
+- Bu ortamda Windows .NET Framework 4.x WPF derleyicisi bulunmadigindan EXE derlemesi ve canli Windows arayuz testi yapilamadi.
+- Windows x64 ortaminda DERLE.bat calistirilmali; DERLEME.log dosyasi incelenmelidir.

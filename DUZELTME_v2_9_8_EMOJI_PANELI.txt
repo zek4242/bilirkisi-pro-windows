@@ -1,0 +1,13 @@
+BILIRKISI PRO 124 - v2.9.8
+Emoji paneli duzenlemesi
+
+- Emoji panelindeki arama kutusu kaldirildi.
+- Kategori simgeleri bes esit sutunda yatay ve dikey ortalandi.
+- Emoji listesi sekiz sutunlu satirlar halinde yeniden olusturuldu.
+- Eksik gorunen son satir ikonlari satir ortasinda gosterilir.
+- Emoji butonlari ve gorselleri buyutuldu; resim ve metin icerikleri ortalandi.
+- Emoji secme, mesaj metnine ekleme ve Ctrl+E kisayolu korunmustur.
+
+Kontrol:
+- ZIP arsiv testi ve kaynak kod yapisal kontrolleri yapildi.
+- Windows derlemesi ve canli arayuz testi bu ortamda yapilmadi.

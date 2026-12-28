@@ -1,0 +1,9 @@
+BILIRKISI PRO v365 - SICIL BULUT GIRIS TAMAMLAMA
+
+Pilot.cs Login() merkezi bulut sicil dogrulamasini yerel parola kontrolunden once yapacak sekilde duzenlendi.
+Bulut profili basarili dogrulaninca kullanicinin yerel kaydi olusturulur/guncellenir ve rol buluttan alinir.
+401/403 reddi yerel modla atlanmaz. Ag/servis kesintisinde yalnizca daha once yerel hesabi bulunan kullanici offline devam edebilir.
+Mevcut DPAPI oturum deposu, SQLite veritabani, dosyalar, mesajlar ve yedekleme mimarisi korunmustur.
+
+Derleme: Bu ortamda Windows .NET Framework csc.exe bulunmadigindan EXE derlemesi yapilmadi.
+Windows kabul testi: DERLE.bat ve V365_SICIL_BULUT_GIRIS_TAMAMLAMA.md adimlari izlenmelidir.

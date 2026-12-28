@@ -1,0 +1,12 @@
+BİLİRKİŞİ PRO - v2.8.4
+
+Bu sürümde AdminMenu.cs üzerinde yapılan düzeltmeler:
+- Üye tablosu sağ-tık menüsü için özel MenuItem ControlTemplate eklendi; WPF varsayılan ikon sütunundan kaynaklanan beyaz çizgi/artifakt giderildi.
+- Menü öğeleri PRO lacivert/altın/teal tasarımına uyarlandı; ikon ve metin hizaları düzenlendi, minimum genişlik ve satır boşlukları dengelendi.
+- Şifre sıfırlama penceresi daha kompakt ve ortalanmış ölçülere alındı.
+- Şifre alanına göster/gizle kontrolü eklendi.
+- İptal ve Şifreyi Sıfırla düğmeleri aynı hizada ve dengeli boyutlarda yerleştirildi.
+- Şifre sıfırlama işlemi mevcut Pro Yönetici yetki kontrolünü, en az 8 karakter doğrulamasını, onay adımını ve sonraki girişte parola değiştirme zorunluluğunu korur.
+- ProChrome üzerinden ESC ile kapatma davranışı korunur.
+
+Not: Paket kaynak kodudur. Windows .NET Framework 4.x WPF derlemesi bu Linux ortamında çalıştırılamadığından DERLE.bat ile Windows üzerinde derlenmeli ve gerçek ekran testi yapılmalıdır.

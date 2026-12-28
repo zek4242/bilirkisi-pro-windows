@@ -1,0 +1,22 @@
+BILIRKISI PRO 124 v2.9.1 - WHATSAPP BENZERI MESAJLASMA DUZENLEMESI
+
+Bu surum v2.9.0 kaynak paketi uzerinden hazirlanmistir.
+
+- Mesajlasma penceresi daha genis ve yuksek, ekran calisma alanina gore olceklenir.
+- Sol sohbet paneli, arama + Yeni Mesaj satiri ve Sohbetler / Duyurular sekmeleri kompakt duzene alindi.
+- Sohbet basligi, avatar ve kisi kimligi belirginlestirildi.
+- Mesaj alani koyu sohbet zemini, daha genis balonlar ve dengeli bosluklarla yenilendi.
+- Giden mesajlarda yalnizca "Siz", gelen mesajlarda yalnizca gonderenin adi gosterilir; ad ve sicil tekrar edilmez.
+- Saatler kisa saat biciminde gosterilir; giden mesajlarda gonderildi/okundu durumu korunur.
+- Emoji paneli buyutuldu; renkli emoji PNG dosyalari ve Segoe UI Emoji yedegi korunur.
+- Mesaj yazma ve gonderme alanlari daha genis ve yuksektir.
+- Yeni Mesaj alici listesi CLR nesne turu yerine dogrudan "sicil — ad soyad" metni kullanir. Boylece "Pilot+MessageRecipient" gibi sinif adlari gorunmez.
+- Alici secim listesi 280 DIP yukseklige sinirlanir ve kaydirilabilir.
+- Mevcut mesaj silme, sohbeti silme, duyuru silme, sag tik menuleri ve 7 gunluk duyuru temizligi korunmustur.
+- Mevcut SQL tablo yapisi ve veritabani migration islemi degistirilmemistir.
+
+KONTROL SINIRI
+- Kaynak kodda statik kontroller yapildi.
+- Bu calisma ortami Windows .NET Framework WPF derleyicisini icermedigi icin DERLE.bat calistirilamadi.
+- Windows UI, DPI, ComboBox popup ve canli veritabani testleri yapilmadi.
+- Dagitimdan once Windows bilgisayarda DERLE.bat calistirilmali; DERLEME.log basarili olmali ve deneme veritabaniyla UI kabul testleri tamamlanmalidir.

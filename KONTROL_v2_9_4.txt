@@ -1,0 +1,5 @@
+v2.9.4 kaynak kontrolü
+- Messaging.cs başlığında “BİLİRKİŞİ PRO — Mesajlaşma Merkezi” bulunuyor.
+- Eski “BİLİRKİŞİ PRO — Mesajlaşma Merkezi” başlığı kaldırıldı.
+- Yalnızca mesajlaşma penceresinin başlık metni değiştirildi.
+- Windows EXE derlemesi bu ortamda doğrulanmadı.

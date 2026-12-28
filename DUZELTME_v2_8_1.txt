@@ -1,0 +1,9 @@
+BILIRKISI PRO 124 - v2.8.1
+
+- Sira Kimde penceresi daha kompakt hale getirildi: 820x610 baslangic boyutu, daha kucuk baslik, satir, alan ve bosluklar.
+- Pencere ekran calisma alaninin yuzde 86'sini asmiyor; boyut degistirilebilir ve ortali aciliyor.
+- ProChrome uzerinden acilan tum modal pencerelerin maksimum boyutu ekranin calisma alanina gore sinirlandi (genislik %92, yukseklik %88).
+- Acik modal pencerede ESC tusu pencereyi kapatir. Kaydedilmemis degisiklik uyarilari mevcut Closing akisi uzerinden korunur.
+- Veritabani semasi ve kullanici verileri degistirilmedi.
+
+Derleme: DERLE.bat Windows/.NET Framework x64 ortaminda calistirilmali. Bu pakette Windows derleyicisi bulunmadigindan EXE derlemesi bu ortamda dogrulanmamistir.

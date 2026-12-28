@@ -1,0 +1,11 @@
+BILIRKISI PRO 124 - v3.1.5
+
+DUZELTME: MESAJ GONDERIMINDEN SONRA SOHBET LISTESI
+- Arama kutusu temizlenir.
+- Sohbetler sekmesi aktif duruma getirilir.
+- UI olaylari tamamlandiktan sonra sohbet listesi yeniden yuklenir ve filtre uygulanir.
+- Gonderilen kisi sol listede secilir ve gorunur alana kaydirilir.
+- Liste sorgusu gecikirse kisi onbelleginden gecici gorunur sohbet satiri olusturulur.
+- Duyuru kayitlari ozel sohbet listesine eklenmez; mevcut is_broadcast ayrimi korunur.
+
+Kaynak: v3.1.4. ZIP arsiv yapisi korunmustur. Windows derleme ve gercek uygulama testi henuz yapilmamistir.

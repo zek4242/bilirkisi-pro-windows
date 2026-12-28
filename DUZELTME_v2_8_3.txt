@@ -1,0 +1,16 @@
+BİLİRKİŞİ PRO - v2.8.3 düzeltme notları
+
+1) Sıra Kimde penceresi yeniden Grid tabanlı tasarlandı. İç ScrollViewer kaldırıldı; 10 sicil satırı, toplam ve Kaydet alanı pencereye sığacak şekilde kompakt hale getirildi. Başlık tekrarı kaldırıldı. Mevcut DPAPI korumalı kayıt dosyası ve kişi bazlı sayımlar korunur.
+2) Üye Yönetimi / Üyeler sekmesinde dikey sayfa kaydırması kapatıldı. Üye tablosu 10 kayıt için sabit, kompakt satır yüksekliğiyle ekrana sığacak şekilde ayarlandı. Tablo içi dikey kaydırma da kapatıldı.
+3) Üye satırına sağ tıklama seçimi güvenilir hale getirildi. Rol değiştir ve şifre sıfırla menüleri koyu BİLİRKİŞİ PRO temasına uyarlandı. İki işlem penceresi ProChrome üzerinden açılır; ESC ile kapatılır. Şifre sıfırlama geçici şifreyi kaydeder ve ilk girişte değiştirme zorunluluğunu korur.
+4) Mesajlaşma penceresi daha kompakt hale getirildi. Emoji seçici 7 sütunlu, küçük ve kaydırılabilir bir panel olarak düzenlendi.
+5) 55 renkli Noto Color Emoji PNG dosyası pakete eklendi. Emoji paneli artık WPF'nin tek renkli yazı tipi çizimine bağlı değildir. Seçilen emoji metne Unicode olarak eklenir; sohbet balonlarında da aynı renkli PNG görselleri kullanılır.
+6) Mesaj ve toplu bildirim sağ tık menüleri koyu temaya uyarlandı. Mevcut mesaj silme veritabanı işlemi ve yetki kontrolü korundu.
+7) Sol alt Adalet/Bilirkişi görseli taşma ve kırpılmayı azaltacak şekilde ortalanıp küçültüldü.
+8) ProChrome ESC davranışı korunur; ProChrome ile açılan sıra, mesaj, rol ve şifre pencereleri ESC ile kapanır.
+
+Doğrulama:
+- Main.xaml XML olarak ayrıştırıldı.
+- Düzenlenen C# dosyalarında süslü parantez dengesi kontrol edildi.
+- 55 emoji görselinin tamamının mevcut olduğu kontrol edildi.
+- Windows WPF derlemesi bu Linux çalışma ortamında çalıştırılamadığı için gerçek Windows derlemesi ve ekran testi kullanıcı bilgisayarında DERLE.bat ile yapılmalıdır.

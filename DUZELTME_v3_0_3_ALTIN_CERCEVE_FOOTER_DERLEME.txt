@@ -1,0 +1,15 @@
+BILIRKISI PRO 124 - v3.0.3
+
+Bu paket v3.0.2 kaynak paketi uzerine duzeltme yapar.
+
+1) DERLEME HATASI
+App/ProChrome.cs icindeki Content nesnesinin UIElement'e ortuk atanmasindan kaynaklanan CS0266 hatasi giderildi. Icerik degiskeni object olarak tutulur ve ContentPresenter.Content uzerinden sunulur.
+
+2) PENCERE CERCEVESI
+ProChrome.Show ile acilan standart pencerelerin disina ana arayuzdeki altin tonla uyumlu ince (#D8B75A) cerceve eklendi. Baslik seridi ve koyu lacivert gorunum korundu. Icerik cercevesi ayri ve daha sakin mavi tonda kalir.
+
+3) SOHBET OZETI
+Mesajlasma sol paneli DockPanel yerine uc satirli Grid duzenine alindi: ustte arama/sekme, ortada sohbet listesi, en altta sohbet ve okunmamis ozeti. Ozet artik sohbet kartlarinin yanina kayamaz.
+
+DOGRULAMA
+ZIP icerik butunlugu kontrol edilmelidir. Bu ortamda Windows/.NET Framework x64 derleyicisi bulunmadigindan DERLE.bat gercek Windows derlemesi yapilmamistir. Windows'ta DERLE.bat calistirilmali; basarili sonuc ve canli pencere testi gorulmeden kurulum EXE'si dagitilmamalidir.

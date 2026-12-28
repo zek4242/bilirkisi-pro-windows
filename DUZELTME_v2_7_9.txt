@@ -1,0 +1,26 @@
+BILIRKISI PRO 124 — v2.7.9
+MESAJLASMA MERKEZI DUZENLEMESI
+
+1) Mesajlasma penceresi varsayilan boyutu 1080x690 olarak duzenlendi; minimum 850x540.
+2) Sol sohbet paneli 270 px genisligine alindi. Ana pencere bosluklari azaltildi.
+3) Emoji secici 270x205 sinirina alindi; dugmeler kucultuldu ve tasma azaltildi.
+4) Emoji dugmelerindeki sabit altin/yesil/kirmizi onplan renklendirmesi kaldirildi.
+   Segoe UI Emoji fontu ve emoji sunum secicileri kullanilarak Windows renkli emoji gliflerinin
+   kendi renkleriyle cizilmesi hedeflenir. Gorunum Windows surumu ve emoji fontuna baglidir.
+5) Ozel mesaj balonlarina sag tik menusu eklendi. Gonderen kendi mesajini silebilir;
+   Pro Yonetici yetkisiyle diger mesajlari da silebilir. Silme onay ister ve SQLite messages
+   tablosundan kaydi kalici olarak siler; boylece diger tarafta da gorunmez.
+6) Toplu bildirim balonlarina "Toplu mesaji sil" sag tik secenegi eklendi.
+   Onaydan sonra ayni toplu gonderimin alici kopyalari birlikte silinir.
+7) Silme sonrasinda sohbet yeniden yuklenir ve bildirim sayaci guncellenir.
+
+KORUMA / GERIYE DONUKLUK
+- Veritabani semasi degistirilmedi.
+- Dosya, kullanici, rol, sifre ve mesaj tablolari yeniden olusturulmaz.
+- Mevcut mesaj kayitlari guncelleme sirasinda silinmez.
+- Silme yalnizca kullanicinin acikca sectigi mesaj icin uygulanir.
+
+DERLEME VE TEST
+- Windows x64 / .NET Framework 4.x uzerinde DERLE.bat calistirilmalidir.
+- Bu calisma ortaminda Windows WPF C# derleyicisi bulunmadigindan EXE derlemesi yapilamadi.
+- Derleme sonrasi TEST_v2_7_9.txt senaryolari uygulanmalidir.

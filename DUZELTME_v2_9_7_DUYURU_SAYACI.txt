@@ -1,0 +1,15 @@
+BILIRKISI PRO 124 - v2.9.7
+Duyurular sekmesi kirmizi sayac rozeti
+
+- Duyurular sekmesinin sag ustune kirmizi sayac rozeti eklendi.
+- Sayac, messages tablosundaki toplu duyuru gonderim gruplarini sayar; her aliciya yazilan kopyalari ayri duyuru olarak saymaz.
+- Her yeni toplu gonderim bir adet artar.
+- Ozel mesajlar sayaci artirmaz.
+- 7 gunluk otomatik duyuru temizligi korunur; suresi dolan duyurular sayactan da dusurulur.
+- Rozet, mesajlasma merkezi acilirken, sohbet listesi yenilenirken, duyurular sekmesine girilirken ve uc nokta menusu yenileme komutunda guncellenir.
+- Acik mesajlasma penceresinde sayac 5 saniyede bir otomatik kontrol edilir; pencere kapaninca zamanlayici durdurulur.
+- Ayni icerikli duyurularin ayni saniyede gonderilmesi durumunda ayrilabilmesi icin gonderim zamani milisaniye hassasiyetine alindi.
+
+Kontrol:
+- ZIP arsiv yapisi ve Messaging.cs icindeki beklenen kod degisiklikleri dogrulanmistir.
+- Windows derlemesi ve canli UI testi bu ortamda yapilmamistir.

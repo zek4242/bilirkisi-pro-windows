@@ -1,0 +1,18 @@
+BILIRKISI PRO 124 - v3.0.1
+
+Mesajlasma:
+- Sol paneldeki tekrar eden 7 gun saklama uyarisi kaldirildi.
+- Duyurular sayaci yalnizca oturum acmis kullaniciya gelen okunmamis toplu duyurulari sayar.
+- Duyurular sekmesine tiklandiginda aliciya ait okunmamis toplu duyurular read_at ile okundu isaretlenir ve sayaç sifirlanir.
+- Duyuru saklama suresi bilgisi sohbet icerigindeki aciklamada korunur.
+
+Dosyalarim / liste pencereleri:
+- Pencere basligindaki ad korunur.
+- Icerikte ikinci kez gosterilen buyuk baslik kaldirildi.
+- Icerik, ince kenarlikli ve yuvarlatilmis bir cerceve icine alindi.
+- Arama, tablo ve alt islem butonlari cerceve icinde daha duzenli yerlesir.
+
+Kontrol:
+- ZIP arsiv butunluk testi yapildi.
+- Kaynak degisiklikleri kontrol edildi.
+- Windows derlemesi ve canli UI testi bu ortamda yapilmadi.

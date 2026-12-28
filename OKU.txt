@@ -1,0 +1,231 @@
+BİLİRKİŞİ PRO – Kurulum iyileştirmesi
+PRO 107 tabanlıdır. Kurulumda önceki yedek klasörü seçili gelir; değiştirilirse uygulamanın yedek konumu da güncellenir. Başarılı kurulum 1,2 saniye sonra kapanır. Hatalarda açık kalır.
+Windows x64 üzerinde DERLE.bat çalıştırın. Bilirkisi_PRO124_Setup.exe oluşacaktır. Windows testi gereklidir.
+
+Yönetim Paneli: Yönetici sicili giriş ekranında ayrıca seçilmez. Sicil 74835 girildiğinde ve özel aktivasyon doğrulandığında yönetici yetkisi otomatik verilir. Diğer siciller standart kullanıcı olarak açılır.
+Yönetim arayüzü: Sol menüde Yönetim Paneli üzerine gelince alt menü açılır. Alt menüde seçilen sayfa ana pencerenin orta içerik alanında açılır; ayrı yönetim penceresi oluşturulmaz. Standart kullanıcıda yönetim menüsü görünmez.
+
+Yönetim menüsü son düzenleme: Menüde Genel Bakış, Üye Yönetimi ve Toplu Bildirim seçenekleri bulunur. Üye Yönetimi içinde Üyeler, Üyelik Onayları, Rol ve Yönetici Sicilleri alt sekmeleri vardır. Lisans/abonelik, kullanım istatistikleri ve ayrı sistem ayarları menüden kaldırılmıştır.
+Üyelik onayları: Bu kaynak sürümü yerel/çevrimdışı hesap mimarisindedir. Merkezi üyelik sunucusu ve bekleyen başvuru API'si bulunmadığından onay sekmesi bu sınırlamayı açıkça belirtir; gerçek çevrimiçi onay için sunucu bağlantısı gerekir.
+
+Rol sistemi (son güncelleme): users.role alanında user=Standart Üye, admin=Yönetici, proadmin=Pro Yönetici kullanılır. 74835 sicili girişte otomatik proadmin olarak sabitlenir. Yönetici yetkisi için özel aktivasyon paketi aranmaz; girişte sicil ve hesap şifresi doğrulanır. Pro Yönetici yalnızca Sıra Kimde ekranına erişir.
+Sol menü: Dikey kaydırma çubuğu gizlidir; menü düğmeleri pencere yüksekliğine göre sıkıştırılır. Fare tekerleğiyle kaydırma teknik olarak devam eder.
+
+
+DUZELTILMIS ROL MATRISI (v5):
+- Standart Üye (user): normal dosya takip özellikleri. Sıra Kimde ve Yönetim Paneli yok.
+- Yönetici (admin): normal dosya takip özellikleri + Sıra Kimde. Yönetim Paneli yok.
+- Pro Yönetici (proadmin): uygulamanın tüm özellikleri; normal dosya takibi, Sıra Kimde, Yönetim Paneli, üye/rol yönetimi ve Pro Yönetici araçları.
+- 74835 sicili proadmin olarak sabitlenir.
+- Özel yönetici aktivasyon paketi aranmaz.
+- Yönetim Paneli ve gelişmiş yönetim ayarları yalnızca Pro Yönetici rolüne açıktır.
+
+
+v6 - SOL MENU VE UYE OLUSTURMA:
+- Adalet Bakanligi amblemi sol menunun ustune alindi.
+- Menu orta alana tasindi; hesap bilgisi ve Bilirkisi PRO alt bolumde kaldi.
+- Menu dugmeleri pencere yuksekligine gore buyutulup kucultulur.
+- Uyelik yonetimine '+ Uye Ekle' sekmesi eklendi.
+- Pro Yonetici sicil, gecici sifre ve rol belirleyerek hesap olusturabilir.
+- Yeni hesap must_change_password=1 olarak kaydedilir.
+- Ilk giriste gecici sifre dogrulaninca yeni sifre belirleme ekrani zorunlu acilir; sifre kaydedilince kullanici uygulamaya devam eder.
+- Giris ekranindan serbest 'Yeni Hesap Olustur' kaydi kaldirildi.
+- Birden fazla uye ayni kurulumun yerel dosya veritabanini paylasir; onceki tek-sicil local_data_owner kilidi girisi engellemesin diye kaldirildi.
+
+
+v6 test senaryolari:
+1. Sol menude Adalet Bakanligi muhru ustte, ana menuler ortada, sicil ve Bilirkisi PRO alt bolumde gorunmeli.
+2. Pencere yuksekligi degistiginde menu dugmeleri otomatik boyutlanmali; kaydirma cubugu gorunmemeli.
+3. Pro Yonetici > Yonetim Paneli > Uye Yonetimi > + Uye Ekle ekranindan sicil, gecici sifre ve rol ile hesap olusturulmali.
+4. Yeni uye gecici sifreyle ilk giris yaptiginda yeni sifre belirleme penceresi zorunlu acilmali.
+5. Yeni sifre kaydedilmeden ana uygulamaya giris yapilamamali.
+6. Yeni sifre kaydedildikten sonra uye uygulamaya girebilmeli; sonraki girislerinde yeni sifresi kullanilmali.
+7. Uye listesinde ilk giris bekleyen hesaplar durum bilgisiyle gorunmeli.
+8. Serbest uye kaydi login ekraninda bulunmamali; hesaplar Pro Yonetici tarafindan olusturulmali.
+
+
+v8 - UYE EKLE VE MESAJ MERKEZI:
+- Üye Ekle sekmesindeki geçiş hatası düzeltildi; sekme render edilirken aktif sekme artık zorla Üyeler'e çevrilmiyor.
+- Üye oluşturma: sicil, geçici parola ve rol; must_change_password=1. İlk girişte parola değiştirme zorunludur.
+- Mesajlar menüsü tüm rollere açıktır. Standart Üye, Yönetici ve Pro Yönetici sicile özel mesaj gönderebilir ve alabilir.
+- Gelen kutusu, gönderilenler, mesaj okundu durumu ve özel mesaj ayrımı eklendi.
+- Toplu bildirim yalnızca Pro Yönetici Yönetim Paneli > Toplu Bildirim Gönder alanından gönderilebilir; her kullanıcıya ayrı gelen kutusu kaydı yazılır.
+- Mesaj tablosu SQLite veritabanına otomatik eklenir; mevcut kullanıcı/dosya tabloları silinmez.
+- Bu kaynak sürümünde mesajlaşma mevcut yerel veritabanı kapsamındadır; farklı bilgisayarlar arasında ortak mesajlaşma merkezi ağ sunucusu devreye alındığında çalışır.
+
+
+v11:
+- Sira Kimde listesi sicil numarasina gore kucukten buyuge siralandi:
+  74826 Mehmet Ali Sahin, 74835 Zeki Aydogan, 74841 Lutfi Gulsun,
+  74846 Omer Ulu, 74862 Bekir Ata, 74863 Sefa Pocan,
+  74889 Sukru Inan, 115787 Hikmet Karakoca.
+- DERLE.bat derleme oncesi kaynak dosyalarini kontrol eder, derleme hatalarini DERLEME.log dosyasina yazar ve basarili olursa Bilirkisi_PRO124_Setup.exe uretir.
+- Bu ZIP kaynak/kurulum-olusturma paketidir; Windows Setup EXE'si bu ortamda derlenememistir. Windows x64 bilgisayarda DERLE.bat calistirilmalidir.
+
+
+v11.2 düzeltmesi:
+- DERLEME ekranında görülen CS1502/CS1503 hatasının nedeni, SetupDB.Q metodunun tüm parametreleri string beklemesine rağmen must_change_password değerinin int (1) gönderilmesiydi.
+- Kullanıcı ekleme başlangıç verisinde bu değer string "1" olarak düzeltildi.
+- Üst başlık sürümü v1.2 olarak güncellendi.
+
+
+v1.3 arayüz düzeltmesi:
+- Yinelenen 'Görev Takip Sistemi' yazısı kaldırıldı; sürüm numarası logo içindeki mevcut ifade yanına küçük 'v1.3' olarak taşındı.
+- Hoş geldiniz alanı ortalandı, genişliği artırıldı, yazı boyutu ve satır aralığı düzenlendi. Kullanıcı adı/sicil ile karşılama iki satırda gösterilir.
+
+
+v1.4 arayüz düzeltmeleri:
+- Üst başlıkta karşılama alanı marka ile tarih/saat kontrolleri arasındaki ayrı orta sütuna taşındı ve yatay/dikey ortalandı.
+- Toplu bildirim formunda konu alanının yazı kırpılması için yükseklik, iç boşluk ve dikey hizalama düzeltildi.
+- Mesaj metni alanı üstten hizalandı; yazı artık kutunun ortasında dikey olarak başlamaz.
+- Sicil seçim listeleri sicil numarasına göre sayısal artan sırada gösterilir.
+- Sıra Kimde listesi küçükten büyüğe sicil sırasındadır.
+
+
+v1.5 mesajlaşma düzenlemesi:
+- Pro Yönetici rolünde sol menüdeki Mesajlarım düğmesi gizlenir; özel sicile mesaj ve toplu duyuru Yönetim Paneli > Toplu Bildirim Gönder üzerinden sürdürülür.
+- Standart Üye ve Yönetici için Mesaj Gönder düğmesi Mesajlarım olarak değiştirilmiş, gelen kutusu ve mesaj içeriği sohbet düzeninde açılır hale getirilmiştir. Yeni Mesaj düğmesi gönderim penceresini açar.
+- Bildirim Merkezi okunmamış gelen mesajları da gösterir; mesaj bildirimi seçilince mesaj içeriği açılır ve okundu olarak işaretlenir.
+- Zil sayacı süre uyarıları ile okunmamış mesajları birlikte sayar ve açık uygulamada saniyede yenilenir.
+
+
+v1.6 arayüz düzeltmeleri:
+- Sol menüde Mesajlarım dahil tüm butonlar aynı 43 birim yüksekliğe, 14.2 yazı boyutuna, eşit iç boşluğa ve kenar boşluğuna ayarlandı.
+- Hoş geldiniz alanındaki satır sonu hatası giderildi; kullanıcı adı ile İyi Günler/İyi Akşamlar ayrı satırlarda ortalı gösterilir.
+- Başlık orta sütunu genişletildi, üst başlık alt çizgisi üç sütunu da kapsar.
+- Sürüm etiketi v1.6 olarak güncellendi.
+
+
+v1.7 başlık düzeltmesi:
+- Sürüm etiketi Görev Takip Sistemi metninin altına/üstüne taşmayacak şekilde aynı satır hizasına, tagline metninin hemen sağına alındı. Logo görselinin kapladığı alan ve sürüm konumu yeniden ayarlandı.
+
+
+v1.8 derleme hatası düzeltmesi:
+- Pilot.cs satır 133'te WPF Thickness için desteklenmeyen iki parametreli kurucu kullanımı, dört parametreli new Thickness(9,7,9,7) ile değiştirildi.
+- Sürüm etiketi v1.8 olarak artırıldı.
+
+
+v1.9 üst başlık düzenlemesi:
+- Karşılama alanı marka ve tarih/saat arasında kalan esnek orta sütuna alındı ve 440 px genişlikte ortalandı.
+- Hoş geldiniz/sicil metni altın, kullanıcı adı beyaz ve kalın, iyi günler/iyi akşamlar alt satırda altın renkte gösterilir. Metin parçaları ayrı WPF Run öğeleriyle biçimlendirilir.
+
+
+v2.0 ekran sığma düzeltmeleri:
+- Pro Yönetici > Toplu Bildirim Gönder formu daraltıldı: iç boşluklar, alan aralıkları, konu ve alıcı alanı yükseklikleri azaltıldı; mesaj alanı 145 px yapıldı ve Gönder düğmesi daha kısa ekrana sığacak şekilde yukarı alındı. İçerik yatay taşma yapmaz.
+- Sıra Kimde penceresi 940 px genişliğe çıkarıldı; sicil ve ad-soyad etiket alanı 270 px yapılarak Mehmet Ali Şahin ve Hikmet Karakoca dahil tam isimlerin kesilmesi önlendi.
+- Görünen sürüm v2.0 olarak güncellendi.
+
+
+v2.1 özel mesaj penceresi düzenlemesi:
+- Standart Üye/Yönetici sicile mesaj penceresi 700x700 olarak genişletildi; alıcı, konu ve mesaj alanları tutarlı ölçülere getirildi.
+- Konu kutusunun arka planı, yazı rengi, kenarlığı ve dikey hizası açıkça tanımlandı; mesaj metni artık kutunun üstünden yazılacak şekilde VerticalContentAlignment=Top ayarlandı.
+- Mesaj alanı yatay taşmayı engeller, uzun metinde dikey kaydırma kullanır. Düğmeler büyütüldü.
+- Görünen sürüm v2.1 olarak güncellendi.
+
+
+v2.2 hesap güvenliği düzeltmeleri:
+- Başlangıç üye eşitlemesinde mevcut kullanıcıların must_change_password alanını tekrar 1 yapan koşul kaldırıldı. Mevcut şifreler ve tamamlanmış ilk giriş durumu korunur.
+- Yeni oluşturulan hesaplarda ilk girişte şifre değiştirme zorunluluğu devam eder.
+- Pro Yönetici > Üye Yönetimi > Üye Listesi alanına şifre sıfırlama eklendi. Pro Yönetici listeden sicil seçip geçici şifre belirler; sistem hash kaydını günceller ve must_change_password=1 yapar. Kullanıcı sonraki girişinde geçici şifreyle girip kendi yeni şifresini belirler.
+- Şifre sıfırlama işlemi onay ister ve yalnızca Pro Yönetici rolüne açıktır.
+
+
+v2.3 mesaj geçmişi düzenlemeleri:
+- Standart Üye ve Yönetici Mesajlarım penceresine Gelen Kutusu ve Gönderilenler sekmeleri eklendi. Gönderilenler listesinde alıcı sicili, varsa görünen adı, konu ve tarih gösterilir.
+- Mesaj seçildiğinde gönderen, alıcı, konu, tarih, okundu bilgisi ve mesajın tam içeriği görüntülenir. Gelen mesajlar açıldığında okundu bilgisi güncellenir.
+- Pro Yönetici > Toplu Bildirim Gönder ekranına Mesaj Geçmişim eklendi. Pro Yönetici kendisine gelen ve kendisinin gönderdiği özel mesajları/toplu bildirimleri; diğer sicil, işlem türü, konu, tarih ve okunma durumuyla listeler. Satır seçilince tam içerik açılır.
+- Sürüm etiketi v2.3 olarak güncellendi.
+
+
+v2.4 Bildirim Merkezi mesaj görünümü:
+- Yeni mesaj bildirimleri artık literal \\n karakterleri yerine ayrı satırlı kart olarak gösterilir.
+- Kartta gönderen sicil, konu, tarih ve mesaj metninden kısa önizleme görünür.
+- Tarihler gg.aa.yyyy ss:dd biçiminde gösterilir.
+- Bildirime tıklanınca gönderen, alıcı, konu, tarih ve tam mesaj metni ayrı pencerede açılır; mesaj okundu olarak işaretlenir.
+- Okunmamış mesaj sayacı read_at NULL veya boş değerleri birlikte dikkate alır.
+- Sürüm etiketi v2.4 olarak güncellendi.
+
+
+v2.5 mesajlaşma arayüzü:
+- Standart kullanıcı ve Yönetici Mesajlarım ekranı WhatsApp benzeri iki panelli sohbet düzenine çevrildi: solda konuşma listesi, sağda seçilen kişiyle mesaj geçmişi.
+- Sol listedeki kişi adı users.display_name alanından, yanında sicil numarasıyla gösterilir. Sağdaki mesaj balonlarında gönderen/alıcı, konu, içerik, tarih ve gönderilen mesajın okunma durumu görünür.
+- Pro Yönetici yönetim menüsüne ayrı Mesajlarım butonu eklendi. Bu ekranda özel yazışmalar ve toplu bildirimler tek sohbet arayüzünde görüntülenir.
+- Pro Yönetici toplu bildirimleri alıcı başına yinelenen satırlar yerine tek bir Toplu Bildirimler sohbetinde gruplanır; her gönderinin alıcı listesi ve içeriği gösterilir.
+- Toplu Bildirim Gönder ekranından karmaşık geçmiş tablosu kaldırıldı; mesaj geçmişine Mesajlarım butonundan erişilir.
+
+
+v2.6 sohbet emoji desteği:
+- Mesajlarım sohbet ekranında yazma alanının yanında ☺ emoji düğmesi bulunur.
+- Düğme; gülen yüzler, kahkaha, duygu, el hareketleri, kalpler ve yaygın simgeler içeren seçilebilir emoji panelini açar.
+- Emoji seçildiğinde imlecin bulunduğu konuma yazı alanına eklenir; ardından normal mesaj gönderimiyle alıcıya iletilir.
+- Enter mesaj gönderir, Shift+Enter yeni satır ekler.
+- Kullanıcı/Yönetici ve Pro Yönetici özel sohbetlerinde aynı yazma alanı kullanılabilir; toplu bildirim konuşmasında özel sohbet yazma alanı gösterilmez.
+
+
+v2.6.1 derleme düzeltmesi:
+- Messaging.cs dosyasına System.Collections.Generic using yönergesi eklendi. Böylece List<string> tipi tanınır ve CS0246 hatası giderilir.
+
+
+v2.7 MESAJLAŞMA MERKEZİ ARAYÜZ DÜZENLEMESİ:
+- Mesajlarım penceresi daha geniş, iki panelli masaüstü sohbet tasarımına geçirildi.
+- Sol panelde isim/sicil/son mesaj önizlemesi gösteren sohbet kartları ve isim-sicil araması bulunur.
+- Pro Yönetici için toplu bildirimlere sol panelden ayrı erişim düğmesi eklendi; Pro Yönetici de aynı Mesajlarım penceresinde özel sohbetlerini ve toplu bildirim geçmişini görür.
+- Sağ panelde seçili kişinin adı ve sicili başlıkta gösterilir; mesajlar gönderen/alıcı yönüne göre farklı renkli balonlarda hizalanır.
+- Mesaj yazma alanı sohbet panelinin altında sabit tutulur.
+- Emoji paneli genişletildi; Segoe UI Emoji yazı tipi ile renkli Unicode emoji gösterimi hedeflenir. Emoji seçimi imleç konumuna eklenir.
+- Yeni mesaj düğmesi sol paneldedir; mesaj geçmişi ve mevcut SQLite messages tablosu korunur.
+- Bu paket kaynak kodu paketidir. Derleyici bu çalışma ortamında bulunmadığından Windows EXE/SETUP derlemesi doğrulanmamıştır. Windows x64 üzerinde DERLE.bat çalıştırılarak doğrulanmalıdır.
+
+DUZELTME - YALNIZCA IKI YENI SICIL:
+- Yalnizca 74868 Ibrahim Turkoglu ve 74895 Hatice Karayildirim eklenir.
+- 74889 dahil onceki mevcut uyeler korunur; diger 74868-74895 arasi siciller eklenmez.
+- Yeni hesaplarin ilk giris sifresi Pp123456+ olup ilk giriste sifre belirlemeleri istenir.
+- Mevcut hesaplarin sifreleri, rolleri, dosyalari ve mesajlari degistirilmez.
+
+
+v2.7.2 DERLEME DUZELTMESI:
+- Messaging.cs: ScrollViewer.VerticalScrollBarVisibility nesne baslatma sozdiziminden cikarildi; ScrollViewer.SetVerticalScrollBarVisibility ile ayarlandi.
+- Messaging.cs: TextBlock.TextTrimming yerine TextBlock.TextTrimmingProperty kullanildi.
+- Bu iki duzeltme ekrandaki CS0747, CS0120, CS1502 ve CS1503 hatalarini hedefler.
+- Kaynak paketi ZIP butunluk kontrolunden gecirildi; Windows EXE/SETUP derlemesi bu ortamda calistirilamadi.
+
+
+v2.7.3 MESAJLASMA EKRANI YERLESIM DUZELTMESI:
+- Mesaj yazma alani DockPanel altina sabitlendi; mesaj gecmisi kalan alani dolduracak sekilde siralandi.
+- Sohbet listesi kartlari yatayda panel genisligine yayilacak.
+- Sohbet arama kutusuna yer tutucu metin eklendi.
+- Ayni konu ve mesaj metni sohbet onizlemesinde tekrar edilmeyecek.
+- Sohbet listesinde saat HH:mm biciminde gosterilecek.
+- Yalnizca 74868 ve 74895 sicilleri ilk uye listesinde bulunur.
+- Windows derlemesi bu ortamda calistirilamadi; DERLE.bat ile Windows'ta test edilmelidir.
+
+
+v2.7.4 - İSTENEN SON DÜZELTMELER
+- Sıra Kimde listesine yalnızca istenen iki yeni sicil eklendi: 74868 İbrahim Türkoğlu ve 74895 Hatice Karayıldırım. Liste 10 kişiye çıkarıldı.
+- Üye Yönetimi / Üyeler tablosunda Sicil numarası yanında Adı Soyadı sütunu gösterilir.
+- Rol ve Yönetici Sicilleri sekmesinde de sicil yanında Adı Soyadı gösterilir.
+- Mesaj emoji seçicisinde emoji sunumu (VS16), renkli vurgu ve daha canlı kutu renkleri uygulandı.
+- Mevcut üyeler ve mevcut Sıra Kimde kayıtları korunur; yeni iki üye için adet başlangıcı 0'dır.
+
+
+v2.7.5 - DERLEME HATASI DÜZELTMESİ
+- Messaging.cs içindeki Color.FromRgb çağrısında RGB bileşenleri byte türüne güvenli biçimde dönüştürüldü.
+- Emoji karakter denetimi char aralığına uygun UTF-16 surrogate kontrolüyle değiştirildi; CS0652 uyarısına neden olan 0x1F000 karşılaştırması kaldırıldı.
+- Emoji sunum seçicisinde gerçek U+FE0F (variation selector-16) karakteri kullanılır.
+- Önceki sürümdeki 74868 ve 74895 sicilleri, üye adı gösterimi ve sohbet işlevleri korunmuştur.
+
+
+v2.7.6 - ÜYE YÖNETİMİ AD SOYAD DÜZELTMESİ
+- Yönetim Paneli > Üye Yönetimi > Üyeler tablosu açık sütunlarla yeniden kuruldu.
+- Sicil numarası yanında Adı Soyadı sütunu zorunlu olarak görünür.
+- Bilinen siciller için ad soyad bilgisi veritabanında boş olsa bile ekranda sicile göre gösterilir.
+- Rol ve Durum sütunları korunur; şifre sıfırlama işlemi korunur.
+- 115787 sicili için daha önce Sıra Kimde ekranında görünen "Hikmet Kara" adı kullanılır.
+
+
+v2.7.7 - MESAJLAŞMA VE ÜYE ADLARI KESİN GÖSTERİM DÜZELTMESİ
+- Mesajlaşma Merkezi sohbet listesi, başlık ve mesaj balonları artık sicilden ad soyadı çözer.
+- Veritabanındaki display_name boş olsa veya eski kurulumda isim kaydı bulunmasa bile bilinen siciller için güvenli yedek ad listesi kullanılır.
+- Mesaj balonlarında gönderen ve alıcı her zaman ad soyad + sicil olarak gösterilir; kendi mesajında SİZ ibaresi korunur.
+- Toplu bildirim alıcı listesinde de ad soyad + sicil görünür.
+- Üye Yönetimi tablosundaki Adı Soyadı sütunu ve mevcut şifre sıfırlama işlevi korunmuştur.

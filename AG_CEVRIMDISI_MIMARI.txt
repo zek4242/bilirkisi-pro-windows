@@ -1,0 +1,43 @@
+BILIRKISI PRO 124 - AG VE CEVRIMDISI CALISMA TASARIMI
+
+HEDEF
+- 20 Windows istemci, tek LAN sunucusu.
+- Mobil istemci yok.
+- Kullanici sicil ve sifreyle oturum acar.
+- Her kullanici yalnizca kendi siciline ait dosyalari gorur.
+- Pro Yonetici (74835) yonetim paneline ve yonetim ozelliklerine erisir; dosya listesi/dosya icerigi erisimi YOKTUR.
+- Yonetici normal dosya takip + Sira Kimde; Standart Uye normal dosya takip.
+- Dosyalar ortak degil, sicile ozel.
+
+ONERILEN MIMARI
+1. Windows Server / sabit LAN IP uzerinde ASP.NET Core Web API (HTTPS).
+2. PostgreSQL merkezi veritabani.
+3. Her istemcide mevcut WPF arayuzu ve yerel SQLite onbellek.
+4. Sunucuya tum veri erisimi API uzerinden; istemci dogrudan PostgreSQL'e baglanmaz.
+5. API her istekte oturumdaki sicili dogrular ve dosya sorgularina OwnerSicil filtresini zorunlu uygular.
+6. Pro Yonetici dosya endpoint'leri sunucu tarafinda reddedilir. UI'da gizlemek tek basina guvenlik sayilmaz.
+
+CEVRIMDISI CALISMA
+- Ilk giris ve yeni cihaz esitlemesi icin sunucu gerekir.
+- Daha once eslenmis kullanici yalnizca kendi yerel SQLite kopyasiyla calisabilir.
+- Her degisiklik once yerel transaction ile kaydedilir ve Outbox tablosuna benzersiz OperationId ile yazilir.
+- Baglanti geldiginde API'ye tekrar denenebilir/idempotent sekilde gonderilir.
+- Sunucu onayi alinmadan Outbox kaydi silinmez.
+- Ayni kayit baska cihazda degismisse sessizce uzerine yazilmaz; surum/rowversion kontroluyle cakisma raporlanir ve kullanici karari beklenir.
+- Dosya ekleri yerel kuyrukta checksum ile tutulur; sunucu onayi sonrasinda aktarim durumu guncellenir.
+
+YEDEKLEME
+- Her kayit sonrasinda kullanicinin sectigi klasore sicile ozel yerel yedek.
+- Gunde bir tam yerel yedek; saklama politikasi ve disk doluluk kontrolu.
+- Sunucuda ayri otomatik veritabani + dosya deposu yedegi.
+- Yedekleme basarisizsa acik uyari ve tekrar deneme; basarili gibi gosterilmez.
+- Geri yukleme Pro Yonetici dosya erisim yetkisi anlamina gelmez; kullanici verisi sahibine ait kalir.
+
+GECIS / KURULUM
+- Eski SQLite veritabani degistirilmeden once tarihli, dogrulanmis yedek alinir.
+- Veri aktariminda her kayda OwnerSicil atanir. Sahipligi belirlenemeyen eski kayitlar otomatik olarak bir sicile verilmez; aktarim raporunda ayri listelenir.
+- Sunucu kurulum paketi, istemci kurulum paketi, LAN baglanti sihirbazi, firewall/TLS sertifika kurulumu, ilk yonetici ve yedek klasoru sihirbazi hazirlanir.
+- Gercek ag, 20 istemci, kesinti, tekrar baglanma, cakisma ve yedekten donus testleri yapilmadan surum uretime hazir ilan edilmez.
+
+DURUM NOTU
+Bu belge hedef mimari ve uygulama kurallaridir; API, PostgreSQL semasi, sync worker ve sunucu/istemci kurulum paketlerinin kodlanip test edildigi anlamina gelmez. Bunlar sonraki gelistirme adimlaridir.

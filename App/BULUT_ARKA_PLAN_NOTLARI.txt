@@ -1,0 +1,17 @@
+v328.4 — Bulut bağlantısı arka plan yaklaşımı
+
+- Giriş ekranındaki manuel bulut ayar düğmesi kaldırıldı.
+- SupabaseSetupDialog kaldırıldı.
+- SupabaseBackgroundService eklendi.
+- Yerel veritabanı hazırlandıktan sonra servis sessizce başlar.
+- İlk kontrol 1,5 saniye sonra; sonraki kontroller 60 saniyede bir yapılır.
+- Ağ isteği arka plan iş parçacığında çalışır; WPF arayüzünü bloke etmez.
+- Yapılandırma %AppData%\BİLİRKİŞİ PRO\supabase.ini dosyasından okunur.
+- Yapılandırma yoksa NOT_CONFIGURED durumunda kalır ve yerel çalışma sürer.
+
+SINIRLAR:
+- Bu sürüm yalnızca REST erişilebilirliğini kontrol eder.
+- Supabase Auth girişine, sicil/e-posta eşleştirmesine veya veri senkronizasyonuna henüz geçmez.
+- Otomatik bulut kullanımı için proje URL'si ve publishable/anon anahtarının kurulum paketine sağlanması, RLS ve Auth eşleştirmesinin tamamlanması gerekir.
+- service_role anahtarı istemciye eklenmez.
+- Bu ortamda Windows derleyicisi bulunmadığından derleme doğrulanamadı.

@@ -1,0 +1,1 @@
+v3.2.2 - Silinen sohbet seciliyken sag sohbet basligi sifirlanir.\n• Kisi sohbeti silinince avatarin eski bas harfleri (or. BA) kalmaz.\n• Avatar '?' ve varsayilan mavi renge doner.\n• Baslik 'Bir kisi veya duyuru secin' durumuna gecer.\n• Tekli silme ve toplu silme yollarina uygulandi.\n

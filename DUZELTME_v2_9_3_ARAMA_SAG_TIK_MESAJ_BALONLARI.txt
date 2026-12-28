@@ -1,0 +1,23 @@
+BILIRKISI PRO 124 v2.9.3 - MESAJLASMA DUZELTMESI
+
+1) Kisi/Sicil arama
+- Arama alani artik yalnizca daha once mesajlasilmis sohbetleri degil, users tablosundaki tum kayitli uyeleri de filtreler.
+- Ad soyad ve sicil numarasi ayni alanda aranir.
+- Daha once sohbeti bulunmayan uye arama sonucundan secilerek yeni ozel sohbet baslatilabilir.
+- Duyurular sekmesinde arama yalnizca duyurulari filtreler.
+
+2) Mesaj balonu sag tik menusu
+- Mesaj balonunun sag tik menusu yalnizca "Mesaji Kopyala" secenegini icerir.
+- Mesaj balonundaki uc nokta butonu ve "Mesaji Sil" secenegi kaldirildi.
+- Menu mevcut Bilirkisi PRO lacivert/turkuaz/gold ContextMenu stiliyle gosterilir.
+- Sohbetin tamamini silme islemi kisi kartinin sag tik menusu olarak korunmustur.
+
+3) Mesaj balonlari
+- Dar gorunen tek satirlik mesajlar icin minimum genislik 180 DIP yapildi.
+- Maksimum genislik 560 DIP olarak duzenlendi.
+- Gelen ve giden mesajlar sol/sag hizasini korur.
+
+VERI GUVENLIGI
+- Veritabani semasi degistirilmedi.
+- Mesaj silme/kopyalama yetkileri disinda mevcut mesaj kayitlarina dokunulmaz.
+- Kullanici ve dosya kayitlari korunur.

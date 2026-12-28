@@ -1,0 +1,18 @@
+BILIRKISI PRO 124 - v3.0.0
+Mesajlasma Merkezi arayuz yenilemesi
+
+- Sol sohbet listesi WhatsApp benzeri kompakt satirlara donusturuldu:
+  avatar, ad, son mesaj saati, sicil/mesaj ozeti ve okunmamis rozet.
+- Sol panel/genis sohbet alani oranlari ekran boyutuna gore esnek hale getirildi.
+- Sohbet baloncuklari daraltildi, yatay bosluklar ve metin boyutlari azaltildi.
+- Mesaj alani daha koyu, kontrastli sohbet zeminiyle duzenlendi.
+- Sohbet basligi avatar boyutu ve bilgi satiri sikilastirildi.
+- Mesaj yazma alanina ataç simgesi eklendi; dosya ekleme davranisi bu surumde aktif degildir.
+- Emoji paneli referans goruntuye uygun daha kucuk boyuta ve 6 sutunlu duzene getirildi.
+- Sol alt bilgi cubugunda sohbet ve okunmamis mesaj sayilari gosterilir.
+- v2.9.9 duyuru sayaci ve onceki emoji paneli degisiklikleri korunmustur.
+
+Teknik kontrol:
+- Kaynak bloklari ve degisken referanslari kontrol edildi.
+- ZIP arsiv bütünlük testi yapildi.
+- Windows derleme/canli arayuz testi bu ortamda yapilmadi.

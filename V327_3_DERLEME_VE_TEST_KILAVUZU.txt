@@ -1,0 +1,28 @@
+BILIRKISI PRO 124 — v327.3
+WINDOWS DERLEME VE TEST
+
+1) ZIP dosyasini Windows bilgisayarda tamamen bir klasore cikartin.
+2) V327_3_WINDOWS_DERLEME.bat dosyasina sag tiklayip "Yonetici olarak calistir" secin.
+   (Yonetici izni gerekmiyorsa normal cift tiklama yeterlidir.)
+3) Basarili olursa Bilirkisi_PRO124_Setup.exe ve SHA256 dosyasi olusur.
+4) Basarisiz olursa DERLEME.log dosyasini inceleyin ve gelistiriciye gonderin.
+
+v327.3 kaynak degisiklikleri:
+- Duyurular sekmesi Click olayinin cift kaydi kaldirildi.
+- Sohbetler/Duyurular sekme gecislerinde eski secim olayinin paneli yeniden
+  cizmesini engelleyen koruma eklendi.
+- Sag sohbet paneli sekme degisiminde sifirlanir.
+- Duyuru okundu bilgisi ve 7 gunluk sure kontrolu korunur.
+- Duyuru ve ozel sohbet sorgulari birbirinden ayridir.
+
+Kontrol durumu:
+- Kaynak seviyesi kontroller: 9/9 basarili.
+- ZIP arsiv butunlugu: dogrulanacak (paket olusturulurken test edilir).
+- Windows C# derleme: bu calisma ortaminda Windows/.NET Framework derleyicisi
+  bulunmadigi icin burada yapilamadi.
+- Gercek uygulama testi: Windows'ta derleme sonrasi yapilmalidir.
+
+ONEMLI:
+- Orijinal v326 ZIP'i ve orijinal pilot.db dosyasini silmeyin/degistirmeyin.
+- Bu kaynak paketi EXE degildir.
+- Supabase canli veritabanina bu paket tarafindan otomatik degisiklik uygulanmaz.

@@ -1,0 +1,6 @@
+BILIRKISI PRO 124 - ACILIS TANI SURUMU
+
+DERLE.bat dosyasini Windows ortaminda calistirin. Kurulumdan sonra uygulama acilista kapanirsa Setup hata ayrintisini gostermeli.
+Hata kaydi: %LOCALAPPDATA%\Bilirki PRO\Baslangic-Hatasi.log
+
+Bu kaynak ZIP dosyasidir; Windows uzerinde DERLE.bat ile derlenmelidir.

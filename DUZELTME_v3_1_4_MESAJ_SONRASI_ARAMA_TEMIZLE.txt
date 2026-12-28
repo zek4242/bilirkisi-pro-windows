@@ -1,0 +1,12 @@
+BILIRKISI PRO 124 - v3.1.4
+MESAJ GONDERDIKTEN SONRA ARAMA TEMIZLEME
+
+Degisiklik:
+- Ozel mesaj gonderildikten sonra sol taraftaki kisi/sicil arama kutusu temizlenir.
+- Gorunum otomatik olarak Sohbetler sekmesine doner.
+- Duyurular sekmesi aktif kalmaz.
+- Gonderim yapilan kisinin ozel sohbeti sag tarafta acik kalir.
+- Sohbet listesi veritabanindan yeniden yuklenerek son mesaj onizlemesi guncellenir.
+
+Kaynak: v3.1.3 Arama/Sohbet duzeltme surumu.
+Derleme ve Windows calisma testi kullanici bilgisayarinda DERLE.bat ile yapilmalidir.

@@ -1,0 +1,1 @@
+﻿PRO 124: 1366x768, 1920x1080; Windows %100, %125, %150 ölçek. Büyüt, geri yükle, ikinci monitör. Sağ panel ve Kaydet/İptal, üst pencere düğmeleri ve alt sarı panel görev çubuğunun üstünde kalmalı. Windows testi kullanıcı tarafından yapılmalıdır.

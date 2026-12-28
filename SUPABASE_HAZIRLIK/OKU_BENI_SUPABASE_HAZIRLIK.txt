@@ -1,0 +1,34 @@
+BİLİRKİŞİ PRO — SUPABASE HAZIRLIK / v327.x
+
+Bu paket canlı Supabase projesine bağlanmaz ve hiçbir veriyi değiştirmez.
+İçerik, SQLite pilot.db şemasına göre hazırlanmış ilk veritabanı taslağıdır.
+
+SQLite'ta bulunan tablolar:
+- users (id, name, hash, role, must_change_password, display_name)
+- cases (dosya ve süre alanları)
+- payments
+- messages
+- broadcast_reads
+- notification_reads
+- local_data_owner
+
+ÖNEMLİ GÜVENLİK KARARLARI
+1. SQLite users.hash değerleri Supabase Auth parolası olarak kopyalanmamalıdır.
+   Kullanıcılar güvenli parola sıfırlama/davet akışıyla Supabase Auth'a alınmalıdır.
+2. Supabase service_role anahtarı masaüstü/mobil uygulamaya konulmamalıdır.
+3. Sicil ve rol bilgisi istemcinin gönderdiği serbest metadata'dan yetkilendirilmemelidir.
+4. Dosya sahipliği owner_sicil üzerinden RLS ile sınırlandırılır.
+5. Bu ilk taslakta admin ve proadmin dosyaları görebilir. Pro Yönetici'nin
+   yalnızca kendi dosyalarını görmesi isteniyorsa politika ayrıştırılmalı;
+   rolün iş tanımı kesinleştirilmeden canlıya alınmamalıdır.
+6. Canlıya almadan önce mevcut Supabase tabloları, kullanıcı sayısı, yedekleme
+   ve senkronizasyon çakışma stratejisi incelenmelidir.
+
+SONRAKİ UYGULAMA ADIMLARI
+- Mevcut Supabase projesinin tablo/kolon yapısını karşılaştır.
+- 10 yerel hesabı Supabase Auth'a güvenli biçimde eşle.
+- Her dosyaya sicil sahibi ata (local_data_owner eşlemesi kontrol edilmeli).
+- İlk aktarımı test projesinde yap, satır sayısı ve checksum doğrula.
+- Sonra masaüstü uygulamaya çevrimdışı kuyruk + güvenli senkronizasyon ekle.
+
+Bu dosya çalıştırılmaya hazır canlı migrasyon olarak değerlendirilmemelidir.

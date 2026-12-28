@@ -1,0 +1,1 @@
+v3.2.4 - Derleme uyumlulugu duzeltmesi\n• Messaging.cs satir 826'daki C# surum uyumsuz auto-property initializer kaldirildi.\n• SelectionBoxVisibility varsayilan degeri backing field ile Collapsed yapildi.\n• v323 secim/arama duzeltmeleri korunmustur.\nNot: Paket kaynak kodudur; bu ortamda Windows derlemesi calistirilamadi.\n

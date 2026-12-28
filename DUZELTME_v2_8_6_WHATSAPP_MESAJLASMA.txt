@@ -1,0 +1,16 @@
+BILIRKISI PRO 124 - v2.8.6
+WHATSAPP TARZI MESAJLASMA VE ROL ACILIR LISTE DUZELTMELERI
+
+Bu paket v2.8.5 kaynak paketi temel alinip asagidaki kaynak duzenlemelerini icerir:
+
+1) Mesajlasma penceresinde ProChrome baslik cubugu tek baslik olarak birakildi; icerikteki ikinci tekrar baslik kaldirildi.
+2) Mesajlasma penceresi WhatsApp masaustu duzenine yaklastirildi: genis sohbet listesi, sohbet/duyuru sekmeleri, kisi avatar daireleri, sohbet basligi ve hizli islem alani.
+3) Emoji secici kategorilere ayrildi (yuzler, kalpler, el hareketleri, semboller, tumu); renkli emoji PNG varliklari kullanilmaya devam eder. Panel boyutu ve acilis animasyonu kompakt hale getirildi.
+4) Her mesaj balonuna gorunur uc-nokta islem dugmesi eklendi. Dugme mevcut mesaj baglam menusunu acar.
+5) Mesaj baglam menusunde Mesaji Kopyala ve Mesaji Sil secenekleri bulunur. Silme onaylidir; gonderen kendi mesajini, Pro Yonetici ise gerekli yetkiyle mesaj kaydini silebilir. Toplu bildirim silme akisi korunmustur.
+6) Uye rol degistirme penceresi ve Rol/Yonetici Sicilleri tablosundaki ComboBox seceneklerine koyu tema, beyaz yazi ve altin secim vurgusu uygulandi.
+
+DOGRULAMA:
+- ZIP arsivi acilma/test kontrolu yapilmistir.
+- Kaynak degisiklikleri statik olarak incelenmistir.
+- Bu calisma ortaminda Windows .NET Framework WPF derleyicisi bulunmadigindan EXE derlemesi ve canli WPF ekran testi yapilamamistir. Windows ortaminda DERLE.bat calistirilmali; DERLEME.log kontrol edilmelidir.

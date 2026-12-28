@@ -1,0 +1,33 @@
+BİLİRKİŞİ PRO Final. Mevcut kurulum ve veritabanı ile uyumluluk için iç uygulama dosyası Bilirkisi_PRO88.exe olarak korunmuştur.
+
+
+v2.7 MESAJLAŞMA MERKEZİ ARAYÜZ DÜZENLEMESİ:
+- Mesajlarım penceresi daha geniş, iki panelli masaüstü sohbet tasarımına geçirildi.
+- Sol panelde isim/sicil/son mesaj önizlemesi gösteren sohbet kartları ve isim-sicil araması bulunur.
+- Pro Yönetici için toplu bildirimlere sol panelden ayrı erişim düğmesi eklendi; Pro Yönetici de aynı Mesajlarım penceresinde özel sohbetlerini ve toplu bildirim geçmişini görür.
+- Sağ panelde seçili kişinin adı ve sicili başlıkta gösterilir; mesajlar gönderen/alıcı yönüne göre farklı renkli balonlarda hizalanır.
+- Mesaj yazma alanı sohbet panelinin altında sabit tutulur.
+- Emoji paneli genişletildi; Segoe UI Emoji yazı tipi ile renkli Unicode emoji gösterimi hedeflenir. Emoji seçimi imleç konumuna eklenir.
+- Yeni mesaj düğmesi sol paneldedir; mesaj geçmişi ve mevcut SQLite messages tablosu korunur.
+- Bu paket kaynak kodu paketidir. Derleyici bu çalışma ortamında bulunmadığından Windows EXE/SETUP derlemesi doğrulanmamıştır. Windows x64 üzerinde DERLE.bat çalıştırılarak doğrulanmalıdır.
+
+DUZELTME - YALNIZCA IKI YENI SICIL:
+- Yalnizca 74868 Ibrahim Turkoglu ve 74895 Hatice Karayildirim eklenir.
+- 74889 dahil onceki mevcut uyeler korunur; diger 74868-74895 arasi siciller eklenmez.
+- Yeni hesaplarin ilk giris sifresi Pp123456+ olup ilk giriste sifre belirlemeleri istenir.
+- Mevcut hesaplarin sifreleri, rolleri, dosyalari ve mesajlari degistirilmez.
+
+
+v2.7.2 DERLEME DUZELTMESI:
+- Messaging.cs: ScrollViewer.VerticalScrollBarVisibility nesne baslatma sozdiziminden cikarildi; ScrollViewer.SetVerticalScrollBarVisibility ile ayarlandi.
+- Messaging.cs: TextBlock.TextTrimming yerine TextBlock.TextTrimmingProperty kullanildi.
+- Bu iki duzeltme ekrandaki CS0747, CS0120, CS1502 ve CS1503 hatalarini hedefler.
+- Kaynak paketi ZIP butunluk kontrolunden gecirildi; Windows EXE/SETUP derlemesi bu ortamda calistirilamadi.
+
+
+v2.7.4 - İSTENEN SON DÜZELTMELER
+- Sıra Kimde listesine yalnızca istenen iki yeni sicil eklendi: 74868 İbrahim Türkoğlu ve 74895 Hatice Karayıldırım. Liste 10 kişiye çıkarıldı.
+- Üye Yönetimi / Üyeler tablosunda Sicil numarası yanında Adı Soyadı sütunu gösterilir.
+- Rol ve Yönetici Sicilleri sekmesinde de sicil yanında Adı Soyadı gösterilir.
+- Mesaj emoji seçicisinde emoji sunumu (VS16), renkli vurgu ve daha canlı kutu renkleri uygulandı.
+- Mevcut üyeler ve mevcut Sıra Kimde kayıtları korunur; yeni iki üye için adet başlangıcı 0'dır.

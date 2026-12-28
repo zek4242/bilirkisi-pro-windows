@@ -1,0 +1,3 @@
+v3.2.0 - v319 derleme hatasi duzeltmesi
+Messaging.cs dosyasina System.Windows.Data using yonergesi eklendi. RelativeSource, RelativeSourceMode ve BindingMode adlari bu namespace icinde tanimlidir.
+ZIP icerik kontrolu yapildi; Windows derlemesi bu ortamda calistirilmadi.

@@ -1,0 +1,22 @@
+BILIRKISI PRO 124 v2.8.8 - KONTROL RAPORU
+
+YAPILAN STATIK KONTROLLER
+[PASS] Tum C# dosyalarinda parantez/kume parantezi/kose parantezi ve string/char kapama dengesi.
+[PASS] 7 gunu gecmis duyuru temizleme sorgusu mevcut.
+[PASS] Duyurular sekmesinde 7 gun saklama bilgilendirmesi mevcut.
+[PASS] Ozel sohbetin tamami icin sag tik menusu ve onay adimi mevcut.
+[PASS] Sohbet silme SQL'i is_broadcast=0 filtresiyle yalnizca secilen iki sicil arasindaki mesajlari hedefliyor.
+[PASS] Tekil mesaj kopyalama ve silme menuleri mevcut.
+[PASS] Sohbet ici arama dugmesi ve Enter ile sonuc arama mevcut.
+[PASS] Rol tablosunda beyaz acilir listeye neden olan DataGridComboBoxColumn kaldirildi.
+[PASS] Rol degisikligi modal penceresi ve Pro Yonetici yetki kontrolu mevcut.
+[PASS] 74835 sicilinin Pro Yonetici olarak sabitlenmesi korunuyor.
+[PASS] SQLite davranis testi: 8 gunluk duyuru temizlendi; 30 gunluk ozel mesaj duyuru temizliginden etkilenmedi; secilen ozel sohbet silme sorgusu yalnizca ozel mesaj satirlarini etkiledi.
+
+YAPILAMAYAN TESTLER / SINIRLAR
+[NOT RUN] Windows WPF / .NET Framework 4.x derlemesi. Bu calisma ortami Windows degil ve csc.exe / .NET Framework WPF derleyicisi bulunmuyor.
+[NOT RUN] Gercek Windows arayuz testi: ContextMenu konumlari, DPI/ekran sinirlari, ComboBox acilir liste gorunumu, fare sag tik ve klavye etkilesimi.
+[NOT RUN] Canli veritabani uzerinde uygulama testi. Testler izole SQLite bellegi uzerinde yapildi.
+
+SONUC
+Kaynak kodu statik kontrollerden ve izole SQL davranis testinden gecti. Windows'ta DERLE.bat calistirilmadan EXE derlemesi ve gercek arayuz davranisi dogrulanmis sayilmaz.

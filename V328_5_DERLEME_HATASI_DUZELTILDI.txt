@@ -1,0 +1,16 @@
+BILIRKISI PRO 124 — v328.5 derleme düzeltmesi
+
+Kullanıcının bildirdiği CS0103 hatasının nedeni:
+Pilot.cs içinde SupabaseBackgroundService.Start() çağrısı vardı ancak
+App/SupabaseBackgroundService.cs, DERLE.bat içindeki dosya kontrol listesinde
+bulunmasına rağmen csc.exe derleyici kaynak listesine eklenmemişti.
+
+Düzeltme:
+- SupabaseBackgroundService.cs, csc.exe kaynak listesine eklendi.
+- Gerekli dosya kontrol listesi korunmuştur.
+- Derleme komutu metinsel olarak denetlendi; üç Supabase kaynak dosyası da listede.
+
+Test:
+- ZIP bütünlüğü test edildi.
+- Bu çalışma ortamında Windows .NET Framework csc.exe bulunmadığından
+  gerçek Windows derlemesi çalıştırılamadı.

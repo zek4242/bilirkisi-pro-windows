@@ -1,0 +1,18 @@
+BILIRKISI PRO — RESMI URUN ADI GUNCELLEMESI
+
+Resmi urun adi: Bilirkişi Pro
+
+Guncellenen gorunen adlar:
+- WPF ana pencere basligi
+- Giris ve mesajlasma pencerelerindeki urun adi
+- Kurulum sihirbazi ve kurulum metinleri
+- Masaustu/baslat menusu kisayol etiketleri
+- Derleme penceresi ve kurulum paketi dosya adi
+- Teknik notlar ve kullanim dokumanlarindaki urun adi
+
+Uyumluluk:
+- Kurulu eski surumleri ve veri klasorlerini bulabilmek icin dahili eski EXE/registry
+  tanimlayicilari bu isim degisikliginde korunmustur.
+- Veritabani, kullanici hesaplari, mesajlar ve dosyalar degistirilmemistir.
+- Bu degisiklik bir urun adi/arayuz duzenlemesidir; Supabase entegrasyonunun
+  tamamlandigi anlamina gelmez.

@@ -1,0 +1,12 @@
+BILIRKISI PRO 124 - v3.1.9
+GORSEL SOHBET SECIMI VE TOPLU SILME
+
+- Her özel sohbet satırının soluna seçim kutusu eklendi.
+- Seçim kutusu işaretlenince seçilen sohbet sayısını gösteren toplu silme düğmesi açılır.
+- Düğme yalnızca en az bir özel sohbet seçildiğinde görünür.
+- Duyuru satırı toplu silme işlemine dahil edilmez.
+- Silme işlemi seçilen kişilerin iki yönlü özel mesaj kayıtlarıyla sınırlıdır.
+- Ctrl/Shift çoklu seçim ve mevcut sağ tık menüsü korunmuştur.
+
+Kaynak: v318.
+ZIP bütünlük kontrolü yapılmıştır. Windows derlemesi ve arayüz testi yapılmamıştır.

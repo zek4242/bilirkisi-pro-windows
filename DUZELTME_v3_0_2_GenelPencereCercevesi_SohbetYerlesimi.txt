@@ -1,0 +1,21 @@
+BILIRKISI PRO 124 - v3.0.2
+
+1) Mesajlasma sol panel yerlesimi:
+- DockPanel cocuk sirasi duzeltildi. Sohbet listesi artik alt bilgi alaninin kalanini dogru bicimde doldurur.
+- Alt bilgi satiri sohbet listesinin yanina sikismak yerine panelin altina sabitlendi.
+- Alt bilgi "Ozel okunmamis" olarak aciklastirildi; duyuru sayaci ile ozel sohbet okunmamis sayisi karistirilmaz.
+
+2) Mesaj balonlari ve yazma alani:
+- Kisa mesaj balonlarina okunabilir minimum genislik verildi; uzun mesajlar icin maksimum genislik artirildi.
+- Balon ic bosluklari ve dikey araliklar dengelendi.
+- Islevsiz/devre disi dosya ekleme simgesi kaldirildi; yazma alani ve gonder dugmesi yeniden hizalandi.
+
+3) Ortak pencere tasarimi:
+- ProChrome.Show uzerinden acilan uygulama pencerelerinin icerigi ortak, ince kenarlikli ve yuvarlatilmis cerceveye alindi.
+- Dosyalarim/Teslim Edilenler/Sure Takibi/Tum Dosyalar listelerinde daha once yalnizca Dosyalarim icin kullanilan tekil cerceve kaldirildi; ortak pencere cercevesi kullanilir.
+- Odeme gecmisi, odeme duzenleme, ayarlar, yedekleme, uye yonetimi ve diger ProChrome pencereleri ayni standardi kullanir.
+- ProDialog kendi onay penceresi cercevesini korur; ikinci cerceve eklenmez.
+
+Kontrol durumu:
+- Kaynak degisiklikleri ve ZIP arsiv butunlugu kontrol edilecek.
+- Windows/WPF derlemesi ve gercek ekran testi bu ortamda yapilamadi; Windows x64 uzerinde DERLE.bat ve EKRAN_TESTI.txt ile dogrulanmalidir.

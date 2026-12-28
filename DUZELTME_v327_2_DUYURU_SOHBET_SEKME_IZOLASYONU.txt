@@ -1,0 +1,18 @@
+BİLİRKİŞİ PRO — v327.2
+Duyuru / Sohbet sekmesi izolasyonu
+
+Yapılan kaynak değişiklikleri:
+- Sekme geçişleri için suppressThreadSelection koruması eklendi.
+- Sekme değişirken eski ListBox seçiminin SelectionChanged üzerinden tekrar
+  duyuru içeriği çizmesi engellendi.
+- Sağ konuşma panelini temizleyen ortak clearRightConversationPanel işlemi eklendi.
+- Sohbetler sekmesine geçişte eski duyuru balonları ve arama durumu temizleniyor.
+- Duyurular sekmesine geçişte de eski özel sohbet paneli temizleniyor.
+- İlgili sekmenin listesi filtrelendikten sonra varsa ilk satır normal seçim olayıyla açılıyor.
+- Sohbet listesi boşsa sağ panel boş/nötr kalıyor.
+- Duyuru kayıtları veritabanından silinmiyor; yalnızca yanlış sekmede gösterilmeleri önleniyor.
+
+Test:
+- Kaynak kodundaki beklenen bloklar doğrulandı ve değiştirildi.
+- ZIP arşiv bütünlük testi ayrıca yapıldı.
+- Bu ortamda Windows WPF derlemesi ve gerçek uygulama testi yapılamadı.

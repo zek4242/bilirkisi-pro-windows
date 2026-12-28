@@ -1,0 +1,17 @@
+KONTROL v2.9.3
+
+Statik kaynak kontrolleri:
+[OK] Arama filtresi kullanici adini ve sicil numarasini tarayacak sekilde guncellendi.
+[OK] Daha once sohbeti olmayan kullanicilar arama sonucuna ekleniyor.
+[OK] Mesaj balonundan uc nokta butonu kaldirildi.
+[OK] Mesaj balonunun sag tik menusu yalnizca Mesaji Kopyala iceriyor.
+[OK] Mesaj balonunda Mesaji Sil menusu yok.
+[OK] Sohbet karti sag tik menusu Sohbeti Sil olarak korundu.
+[OK] Mesaj balonu min/max genislikleri ayarlandi.
+[OK] Veritabani SQL semasi degistirilmedi.
+
+Derleme / calisma testi:
+[BEKLIYOR] Bu ortamda Windows .NET Framework 4.x WPF csc.exe derleyicisi bulunmadigindan Windows EXE derlemesi yapilamadi.
+[BEKLIYOR] Windows uzerinde arama, sag tik ve mesaj balonu gorunum testi yapilmali.
+
+DERLEME: Windows bilgisayarda DERLE.bat calistirilmali. DERLEME.log sonucu kontrol edilmeli.

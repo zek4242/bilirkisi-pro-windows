@@ -1,0 +1,36 @@
+BILIRKISI PRO 124 - v2.9.6
+Mesajlasma klavye, kisayol ve sohbet menusu duzeltmeleri
+
+1. Mesaj gonderme:
+   - Enter mesaj gonderir.
+   - Shift+Enter yeni satir ekler.
+   - Enter islemi PreviewKeyDown uzerinden yakalanir; multiline TextBox davranisinin tusu yutmasi engellenir.
+   - Basarili gonderimde modal onay penceresi acilmaz.
+
+2. Emoji kisayollari:
+   - :D ve :-D -> 😄
+   - :) ve :-) -> 🙂
+   - :( ve :-( -> 🙁
+   - ;) -> 😉
+   - :P -> 😛
+   - :O -> 😮
+   - :'(: -> 😢
+   - <3 -> ❤️
+   - :* -> 😘
+   - Kisayol metin alaninda yazilir yazilmaz emojide donusturulur; imlec konumu korunur.
+
+3. Sohbet menusu:
+   - Sohbet ekraninin sag ustundeki uc nokta menusune 'Sohbeti Sil' eklendi.
+   - Secili kisiyle iki taraf arasindaki ozel sohbet kayitlari onay penceresi olmadan silinir.
+   - Duyurular bu islemden etkilenmez.
+   - Sohbet listesi ve bildirim sayaci yenilenir.
+
+4. Baloncuklar:
+   - Mesaj balonlarinin maksimum genisligi 360 px yapildi.
+   - Minimum genislik zorlamasi kaldirildi.
+   - Ic bosluk ve dikey araliklar azaltildi.
+
+Test notu:
+   - Kaynak seviyesinde kontroller yapilmistir.
+   - Windows .NET Framework 4.x derlemesi ve gercek kullanici arayuzu testi bu ortamda yapilmamistir.
+   - Mevcut veritabani dosyalarina dokunulmaz.

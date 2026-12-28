@@ -1,0 +1,18 @@
+BILIRKISI PRO 124 v3.0.4 - TOPLU DUYURU SAYACI
+
+Duzeltme:
+- Onceki sayaç yalnızca recipient_sicil alanında oturum açan kullanıcıya ait okunmamış duyuruları sayıyordu.
+- Toplu duyuruyu gönderen Pro Yönetici alıcı listesinde bulunmadığından kendi gönderdiği duyuruların sayacı artmıyordu.
+- broadcast_reads tablosu eklendi. Gönderenin kendi duyuruları alıcıların read_at alanlarına dokunulmadan ayrı okunma kaydıyla izleniyor.
+- Rozet, alıcı tarafındaki okunmamış duyurular ile gönderen tarafındaki henüz görülmemiş toplu gönderileri birleştirerek tek duyuru başına sayar.
+- Duyurular sekmesi açıldığında gelen duyurular okunur işaretlenir ve gönderenin kendi gönderileri için yalnızca kendi okuma kaydı oluşturulur.
+- Her yeni toplu gönderi yeni bir okunmamış sayaç girdisi oluşturur. Sayaç zamanlayıcısı 1 saniyede bir yenilenir.
+
+Veritabanı:
+- broadcast_reads tablosu ilk Mesajlaşma Merkezi açılışında otomatik oluşturulur.
+- Var olan messages kayıtları silinmez veya değiştirilmez; yalnızca duyuru sekmesi açıldığında okunma durumları güncellenir.
+
+Kontrol:
+- 3 toplu duyuru / 3 alıcı senaryosunda gönderici sayacı 3, alıcı sayacı 3 çıktı.
+- Duyurular açılınca her iki tarafta ilgili sayaç 0 oldu.
+- Yeni gönderi sonrası gönderen sayacı yeniden 1 oldu.

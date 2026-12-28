@@ -1,0 +1,11 @@
+BİLİRKİŞİ PRO — v2.9.2 düzeltmeleri
+
+1. Dosyalarım, Teslim Edilen Dosyalar, Süre Takibi ve Ödemeler üzerinden açılan dosya listesi penceresi 1280x740 sabit büyük ölçüden çalışma alanına duyarlı 1040x650 ölçüsüne alındı. Daha küçük ekranlarda pencere sınırları otomatik daralır; kullanıcı pencereyi yeniden boyutlandırabilir.
+2. Bildirim Merkezi gelen mesaj sorgusu yalnız okunmamış mesajları değil, son 50 gelen mesajı da listeler. Böylece sohbet penceresinde okunmuş olarak işaretlenen mesajlar Bildirim Merkezi'nden kaybolmaz. Okunmamış mesajlar ayrı görsel durumla belirtilir.
+3. Bildirim Merkezi açıkken iki saniyede bir yenilenir; yeni gelen mesajlar pencereyi kapatıp açmadan görünür. Pencere kapanınca yenileme zamanlayıcısı durur.
+4. Yeni Mesaj ve yönetici özel/toplu mesaj oluşturma formlarından Konu alanı kaldırıldı. Veritabanı uyumluluğu için kayıt sırasında subject alanına otomatik olarak 'Mesaj' yazılır.
+5. Bildirim Merkezi mesaj ayrıntı penceresi küçültüldü; mesaj gövdesi kaydırılabilir kalır.
+
+Veritabanı şeması değiştirilmedi. Mevcut kullanıcılar, siciller, dosyalar ve mesaj kayıtları korunur.
+
+Test notu: Kaynak değişiklikleri ve paket içeriği statik olarak kontrol edilmiştir. Bu ortamda Windows/.NET Framework WPF derleyicisi bulunmadığından gerçek Windows derlemesi ve GUI testi yapılmamıştır. Dağıtımdan önce Windows üzerinde DERLE.bat çalıştırılmalı ve test veritabanında kabul testleri yapılmalıdır.

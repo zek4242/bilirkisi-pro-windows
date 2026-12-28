@@ -1,0 +1,13 @@
+BİLİRKİŞİ PRO — v3.0.5
+Kişi arama ve sohbet seçimi düzeltmesi
+
+1. Kişi/Sicil ara alanında Enter tuşu artık eşleşen kişiyi seçer ve özel sohbetini açar.
+2. Arama sonuçlarında kişi satırına çift tıklamak özel sohbeti açar.
+3. Sicil numarası tam eşleşmesi önceliklidir; ardından tam ad, sicil başlangıcı ve ad içinde eşleşme denenir.
+4. Arama yapıldığında Duyurular sekmesi otomatik olarak devre dışı kalır ve sohbetler listesi gösterilir.
+5. Arama sırasında sağ panel temizlenir; önceki duyuru/sohbet içeriği yeni kişi seçilene kadar ekranda kalmaz.
+6. Sekmeler arasında geçişte önceki seçim temizlenir; Duyurular içeriği yalnızca Duyurular sekmesinde gösterilir.
+
+Kontrol:
+- Kaynak kodu değişikliği ve ZIP bütünlüğü kontrol edilir.
+- WPF uygulaması Windows ortamında derlenmelidir; bu ortamda Windows derlemesi çalıştırılmamıştır.

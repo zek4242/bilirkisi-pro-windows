@@ -1,0 +1,27 @@
+BİLİRKİŞİ PRO — v2.8.5 düzeltme notları
+
+1) Mesajlaşma Merkezi
+- Mesaj geçmişi yenilendikten sonra ScrollToEnd, WPF measure/arrange tamamlandıktan sonra iki aşamalı Dispatcher kuyruğunda çalıştırılır. Böylece son mesajın yazma alanının arkasında kalması önlenir.
+- Emoji paneli genişletildi; mevcut 55 adet renkli PNG emoji pakette korunur ve gönderilen emoji mesaj gövdesinde görsel olarak işlenir.
+
+2) Üye Yönetimi
+- Üyeler ve Rol sekmelerinde ana ScrollViewer kaydırması kapatıldı.
+- Üye tablosu 278 DIP, rol tablosu 268 DIP kompakt yüksekliğe alındı; satır ve başlık yükseklikleri azaltıldı.
+- Yönetici sicilleri kartı sıkıştırıldı; yinelenen açıklama kaldırıldı.
+- DataGrid başlıklarının iç boşluğu ve yazı boyutu ayarlandı; başlık metninin kesilmesi önlendi.
+
+3) Sağ tık menüsü
+- ContextMenu için özel ControlTemplate ve tek sütunlu ItemsHost kullanıldı. WPF varsayılan sol ikon/gutter alanı kaldırıldı; beyaz şerit/artifaktın kaynağı olan varsayılan menü şablonu devre dışı bırakıldı.
+- MenuItem varsayılan şablonu devre dışı bırakılarak ikon ve metin hizası tek satırda tutuldu.
+
+4) Şifre sıfırlama
+- Önceki sürümde aynı onay penceresinin iki kez gösterilmesine neden olan yinelenen onay çağrısı kaldırıldı.
+- Pro Yönetici yetkisi, 8 karakter alt sınırı ve sonraki girişte parola değiştirme zorunluluğu korunur.
+
+5) Ana üst başlık
+- Marka alanı 580 DIP, karşılama alanı 340 DIP olacak şekilde dengelendi; tarih ve saat yazı boyutları küçültüldü.
+
+Doğrulama
+- App altındaki tüm XAML dosyaları XML olarak başarıyla ayrıştırıldı.
+- Kaynak kodda yinelenen şifre sıfırlama onayı kontrol edildi ve tek onaya indirildi.
+- Bu çalışma ortamında Windows .NET Framework WPF derleyicisi bulunmadığından C# derlemesi ve gerçek Windows ekran testi yapılamadı. Windows bilgisayarda DERLE.bat çalıştırılmalı; ardından mesajlaşma son mesaj görünümü, sağ tık menüsü ve 1366x768 / 1920x1080 ekranlar test edilmelidir.

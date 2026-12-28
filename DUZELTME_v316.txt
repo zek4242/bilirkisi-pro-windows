@@ -1,0 +1,15 @@
+BILIRKISI PRO 124 - v316
+v315 DERLEME HATASI DUZELTMESI
+
+Duzeltme:
+- Messaging.cs icinde sendInChat gonderim callback'inin kullandigi
+  threadCache ve memberCache listeleri, kullanilmadan once tanimlandi.
+- Bu iki liste tekil tanim olarak korundu; tekrar tanim olusturulmadi.
+- v315'teki mesaj sonrasi arama temizleme ve sohbet listesini yenileme
+  davranisi korunmustur.
+
+Derleme testi:
+- ZIP arsivi acilip kaynak dosya duzenlemesi yapildi.
+- Windows C# derleyicisi bu ortamda bulunmadigi icin tam derleme
+  ve uygulama calisma testi yapilmamistir.
+- Kullanici bilgisayarinda DERLE.bat ile dogrulanmalidir.

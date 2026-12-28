@@ -1,0 +1,35 @@
+BILIRKISI PRO 124 - v2.7 MESAJLASMA MERKEZI
+
+Bu paket v2.6.1 kaynak paketinin üzerine mesajlaşma arayüzü düzenlemelerini uygular.
+
+- Sol sohbet listesi artık MessageThread nesnesinin sınıf adını değil; kişi adı, sicil ve son mesaj önizlemesini gösterir.
+- İsim/sicil araması eklendi.
+- Pro Yönetici için Toplu Bildirimler ayrı sohbet olarak sol panelde bulunur.
+- Sağ panelde sohbet başlığı, gönderen/alıcı yönüne göre farklı balonlar ve tarih bilgileri gösterilir.
+- Yazma alanı sohbet panelinin altına sabitlenmiştir.
+- Emoji paneli genişletilmiş ve Segoe UI Emoji fontuyla renkli Unicode emojiler hedeflenmiştir.
+- Var olan messages tablosu ve mesaj INSERT/SELECT akışları korunmuştur.
+
+KURULUM:
+1. ZIP'i yeni bir klasöre çıkarın.
+2. Windows x64 bilgisayarda DERLE.bat dosyasını çalıştırın.
+3. DERLEME.log dosyasında hata yoksa Bilirkisi_PRO124_Setup.exe oluşturulur.
+4. Eski uygulama veritabanını silmeyin. Güncelleme öncesi mevcut yedekleme yönergesini izleyin.
+
+DOĞRULAMA SINIRI:
+Bu çalışma ortamında .NET Framework C# derleyicisi bulunmadığından Windows EXE/SETUP derlemesi burada çalıştırılıp doğrulanamamıştır.
+
+
+v2.7.5 - DERLEME HATASI DÜZELTMESİ
+- Messaging.cs içindeki Color.FromRgb çağrısında RGB bileşenleri byte türüne güvenli biçimde dönüştürüldü.
+- Emoji karakter denetimi char aralığına uygun UTF-16 surrogate kontrolüyle değiştirildi; CS0652 uyarısına neden olan 0x1F000 karşılaştırması kaldırıldı.
+- Emoji sunum seçicisinde gerçek U+FE0F (variation selector-16) karakteri kullanılır.
+- Önceki sürümdeki 74868 ve 74895 sicilleri, üye adı gösterimi ve sohbet işlevleri korunmuştur.
+
+
+v2.7.7 - MESAJLAŞMA VE ÜYE ADLARI KESİN GÖSTERİM DÜZELTMESİ
+- Mesajlaşma Merkezi sohbet listesi, başlık ve mesaj balonları artık sicilden ad soyadı çözer.
+- Veritabanındaki display_name boş olsa veya eski kurulumda isim kaydı bulunmasa bile bilinen siciller için güvenli yedek ad listesi kullanılır.
+- Mesaj balonlarında gönderen ve alıcı her zaman ad soyad + sicil olarak gösterilir; kendi mesajında SİZ ibaresi korunur.
+- Toplu bildirim alıcı listesinde de ad soyad + sicil görünür.
+- Üye Yönetimi tablosundaki Adı Soyadı sütunu ve mevcut şifre sıfırlama işlevi korunmuştur.

@@ -1,0 +1,12 @@
+v328.1 — Supabase Auth modülü
+
+SupabaseAuthClient.cs, Supabase Auth password grant endpoint'ine HTTPS POST yapar.
+Parola yalnızca istek gövdesinde kullanılır; diske yazılmaz.
+Access/refresh token yalnızca sonuç nesnesinde döner; otomatik kalıcı saklama yoktur.
+
+Önemli:
+- Bu modül henüz mevcut WPF giriş ekranına bağlanmamıştır.
+- Sicil->e-posta eşleştirme servisi henüz yoktur.
+- Kullanıcıların Supabase Auth kayıtları oluşturulmadan giriş yapılamaz.
+- Bu kod canlı projede test edilmemiştir.
+- Anon key tek başına erişim yetkisi sağlamaz; RLS zorunludur.

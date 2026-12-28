@@ -1,0 +1,8 @@
+Temiz başlangıç veritabanı tablo kayıt sayıları:
+broadcast_reads: 0
+cases: 0
+local_data_owner: 1
+messages: 0
+notification_reads: 0
+payments: 0
+users: 10

@@ -1,0 +1,14 @@
+BILIRKISI PRO 124 - v2.9.9
+
+Duyurular sekmesi:
+- Duyuru ikonu, metni ve sayacı tek bir yatay grup olarak ortalandı.
+- Kırmızı sayaç metnin üzerine binmeyecek şekilde etiketin yanında konumlandırıldı.
+- Rozet, tek/çift/çok haneli sayılarda genişleyebilecek şekilde ayarlandı.
+- Duyuru sayacı yenileme aralığı 5 saniyeden 1 saniyeye indirildi.
+- Sayım mantığı korundu: toplu gönderimde alıcı başına oluşan kayıtlar tek duyuru olarak sayılır.
+- Önceki v2.9.8 emoji paneli düzenlemeleri pakette korunmuştur.
+
+Kontrol:
+- Kaynak değişikliği hedef blokta doğrulandı.
+- ZIP arşivi bütünlük testi yapıldı.
+- Windows üzerinde derleme ve canlı UI testi bu ortamda yapılmadı.

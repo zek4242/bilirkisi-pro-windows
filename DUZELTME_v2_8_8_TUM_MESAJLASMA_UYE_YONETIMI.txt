@@ -1,0 +1,33 @@
+BILIRKISI PRO 124 - v2.8.8
+MESAJLASMA, SOHBET SILME, DUYURU SURESI VE ROL YONETIMI DUZELTMELERI
+
+Bu surum v2.8.7 kaynak paketi uzerine uygulanmistir.
+
+MESAJLASMA
+1. Mesaj ve baslik acilir menuleri ortak koyu tema menusuyle olusturuldu; varsayilan sol ikon/serit sutunu kaldirildi.
+2. Ust uc nokta menusu butonun altina ve saga tasma riskini azaltacak sekilde yerlestirildi.
+3. Mesaj islem menusu uc nokta butonuna baglandi; kopyala ve mesaj sil secenekleri korundu.
+4. Sol sohbet kartina sag tiklandiginda "Tum Mesajlari Sil" secenegi sunulur.
+5. Sohbetin tamami silinirken hangi kisiyle olan gecmisin silinecegi acikca belirtilir ve onay istenir. Islem yalnizca secilen iki sicil arasindaki ozel mesajlari siler; duyurulara ve diger sohbetlere dokunmaz.
+6. Sohbet ici aramada Enter tusuyla eslesen mesaja gitme ve sonuc bulunamadiginda bildirim eklendi.
+7. Gonderen adi ve sicili yalnizca gercek gonderenden alinir; alici bilgisi gonderen basliginda tekrar edilmez.
+
+DUYURULAR
+8. Duyurular created_at zamanindan itibaren 7 gun saklanir.
+9. Mesajlasma merkezi acildiginda ve Duyurular sekmesine girildiginde suresi dolmus is_broadcast=1 kayitlari otomatik temizlenir.
+10. Duyurular sekmesinde 7 gunluk saklama ve otomatik silme bilgisi gosterilir.
+11. Temizleme sorgusu yalnizca is_broadcast=1 satirlarini hedefler; ozel mesajlara dokunmaz.
+
+UYE / ROL YONETIMI
+12. Rol yonetimi tablosundaki acilir ComboBox kaldirildi; rol metni okunakli salt-okunur hucrede gosterilir.
+13. Rol degisikligi satira sag tik -> Rolü Değiştir penceresinden yapilir.
+14. Rol penceresinde koyu tema, acik secim metni, Kaydet ve Iptal butonlari bulunur.
+15. Rol degisikligi yalnizca Pro Yonetici tarafindan kaydedilebilir; 74835 Pro Yonetici korumasi devam eder.
+16. Yonetici sicilleri listesi kayit sonrasi yenilenir.
+17. Hikmet Karakoca gorunen adi her iki ekranda tutarli hale getirildi.
+
+VERI GUVENLIGI
+- Mevcut veritabani semasi degistirilmedi.
+- Kullanici, dosya ve ozel mesaj kayitlarini tasiyan tablolara toplu degisiklik yapilmadi.
+- "Tum Mesajlari Sil" yalnizca kullanicinin secip onayladigi sohbetin ozel mesaj satirlarini siler.
+- Duyuru temizligi yalnizca 7 gunu gecmis toplu duyuru satirlarini siler.

@@ -1,0 +1,10 @@
+BİLİRKİŞİ PRO — v327.4
+Karşılama mesajı saat aralığı düzeltmesi
+
+- 00:00–05:59: İyi Geceler
+- 06:00–17:59: İyi Günler
+- 18:00–23:59: İyi Akşamlar
+
+06:00 ve 18:00 sınırları dahil doğru yeni aralığa geçer.
+Yalnızca karşılama metni değişti; kullanıcı verilerine dokunulmadı.
+Windows WPF derlemesi bu ortamda yapılamadı.

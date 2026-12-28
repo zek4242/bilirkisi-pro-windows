@@ -1,0 +1,12 @@
+BILIRKISI PRO 124 - v3.1.7
+TOPLU SOHBET SILME
+
+- Sohbet listesinde Ctrl+tıklama veya Shift+tıklama ile birden fazla özel sohbet seçilebilir.
+- Seçili satıra sağ tıklanınca mevcut seçim korunur.
+- Menüde "Seçilen N Sohbeti Sil" komutu gösterilir.
+- Silme, seçili özel sohbetlerin iki taraflı mesaj geçmişini siler.
+- Duyurular listesi toplu özel sohbet silme kapsamına alınmaz.
+- Tek sohbet için mevcut "Sohbeti Sil" davranışı korunur.
+
+Kaynak: v316.
+ZIP arşiv bütünlüğü kontrol edilmiştir. Windows derlemesi ve uygulama içi test henüz yapılmamıştır.

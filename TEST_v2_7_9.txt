@@ -1,0 +1,35 @@
+BILIRKISI PRO 124 — v2.7.9 TEST LISTESI
+
+A. Pencere
+[ ] Mesajlarim penceresi 1080x690 varsayilan boyutta acilir.
+[ ] Kucuk ekranlarda minimum boyuta inerken kontroller tasmaz.
+[ ] Sol sohbet listesi ve sag mesaj alani okunabilir kalir.
+[ ] Uzun sohbetlerde dikey kaydirma mesaj alaninda calisir.
+
+B. Emoji
+[ ] Emoji secici acilir ve pencere disina tasmaz.
+[ ] Emoji secilince yazma alanina imlec konumunda eklenir.
+[ ] Mesaj gonderildiginde emoji karsi tarafta gorunur.
+[ ] Windows 10/11 Segoe UI Emoji ile renkli glifler gorunur.
+
+C. Ozel mesaj silme
+[ ] Kullanici kendi gonderdigi mesaja sag tiklayabilir.
+[ ] Mesaji Sil onayi Hayir ise kayit korunur.
+[ ] Evet ise secili mesaj veritabanindan silinir.
+[ ] Alici sohbeti yenilediginde silinen mesaj gorunmez.
+[ ] Standart kullanici baskasinin mesajini silemez.
+[ ] Pro Yonetici yetkisiyle mesaj silebilir.
+
+D. Toplu bildirim silme
+[ ] Pro Yonetici Toplu Bildirimler balonuna sag tiklayabilir.
+[ ] Onaydan sonra secili toplu gonderimin tum alici kopyalari silinir.
+[ ] Baska toplu gonderimler etkilenmez.
+
+E. Geriye donukluk
+[ ] Dosya kayitlari ve odemeler korunur.
+[ ] Uye adlari, siciller ve roller korunur.
+[ ] Mevcut sifreler ve ilk giris durumu korunur.
+[ ] Silinmeyen mesajlar ve okunma bilgileri korunur.
+
+Not: Bu liste Windows uzerinde kurulum ve calisma testi icindir. Kaynak paketi hazirlanmis
+olsa da bu ortamda Windows WPF derleyicisi bulunmadigi icin EXE dogrulamasi yapilmamistir.

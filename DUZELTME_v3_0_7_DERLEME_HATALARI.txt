@@ -1,0 +1,7 @@
+BILIRKISI PRO 124 - v3.0.7 DERLEME HATA DUZELTMESI
+
+1) App/Messaging.cs: C# derleyici uyumlulugu icin null kosullu erisim (row?.DataContext) klasik null kontrolune cevrildi.
+2) App/ProChrome.cs: Button nesnesinde bulunmayan AutomationPropertiesName initializer alani kaldirildi. AutomationProperties.SetName(max, ...) satiri korunmustur.
+
+Kaynak temel: kullanicinin yukledigi Bilirki_PRO124_v306(1).zip.
+Not: Bu ortamda Windows/WPF derleyicisi bulunmadigindan gercek Windows derleme testi yapilmamistir. ZIP icerigi ve degistirilen kaynak satirlari kontrol edilmistir.

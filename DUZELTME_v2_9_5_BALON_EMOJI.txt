@@ -1,0 +1,13 @@
+BILIRKISI PRO 124 - v2.9.5
+Mesaj balonlari ve emoji paneli duzenlemesi
+
+1) Ozel sohbet mesaj balonlarinda minimum genislik 120, maksimum genislik 420 olarak duzenlendi.
+   Ic bosluk ve dikey dis bosluk azaltildi; ekranin iki ucuna yayilan gereksiz genis marjinler daraltildi.
+2) Emoji seciciye ortalanmis arama alani eklendi. Turkce anahtar kelimelerle emoji aramasi desteklenir.
+3) Emoji kategorileri dogru siraya alindi: yuzler, kalpler, el hareketleri, semboller/nesneler, tum emojiler.
+4) Emoji kategorilerinde anlasilir renkli semboller ve arac ipuclari kullanildi.
+5) Ctrl+E emoji panelini acar/kapatir. Enter mesaj gonderir; Shift+Enter yeni satir ekler.
+
+Dogrulama:
+- Kaynak duzenlemeleri ve emoji indeks/ad eslesmesi kontrol edildi.
+- Windows WPF derlemesi bu ortamda calistirilamadi; Windows'ta DERLE.bat ile derlenip denenmelidir.

@@ -1,0 +1,20 @@
+BILIRKISI PRO 124 v2.9.0 - KONTROL RAPORU
+
+[PASS] Kaynak Messaging.cs guncellendi.
+[PASS] Sohbet listesi basligi arama + Yeni Mesaj yerlesimine alindi.
+[PASS] Sohbet / Toplu Bildirimler sekmeleri yenilendi.
+[PASS] Sohbet basligina avatar ve kisi bilgisi eklendi.
+[PASS] Mesajlasma alaninin koyu tema ve mesaj kartlari referans duzenine yaklastirildi.
+[PASS] Tekil mesaj silme onayi kaldirildi.
+[PASS] Duyuru silme onayi kaldirildi.
+[PASS] Tum sohbeti silme onayi kaldirildi; kisi satiri sag tik > Sohbeti Sil dogrudan calisir.
+[PASS] Silme SQL kosullari mevcut kisi/mesaj sinirlamalarini korur.
+[PASS] Duyurularin 7 gunluk otomatik temizleme kodu korundu.
+[PASS] Paket kaynaklari ve DERLE.bat korundu.
+
+[NOT RUN] Windows .NET Framework WPF derlemesi (bu ortamda csc.exe/dotnet yok).
+[NOT RUN] Gercek Windows pencere, DPI, popup ve fare etkilesim testi.
+[NOT RUN] Gercek kullanici veritabaniyla canli silme testi.
+
+SONUC
+Kaynak degisiklikleri ve statik kontroller yapildi. Windows'ta DERLE.bat calistirilip DERLEME.log basarili olmadan EXE ve canli arayuz dogrulanmis sayilmaz.

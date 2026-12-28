@@ -1,0 +1,9 @@
+BILIRKISI PRO 124 - v3.1.3 ARAMA / SOHBET SECIM DUZELTMESI
+
+1) Sol taraftaki kisi aramasinda tek tiklamada secilen kisi sohbeti acar.
+2) Ayni kisiye yeniden tiklandiginda secim olayi zorlanarak sohbet paneli yenilenir.
+3) Arama ilk baslatildiginda eski duyuru/sohbet goruntusu sag panelden temizlenir.
+4) Arama kutusu temizlendiginde secilmis kisi ve acik ozel sohbet sifirlanmaz.
+5) Duyurular listesi arama sonucuna karismaz; arama daima ozel kisi listesinde calisir.
+
+Not: Kaynak kod guncellendi. Bu Linux calisma ortaminda Windows .NET Framework 4.x derleyicisi bulunmadigindan EXE derlemesi yapilmadi.

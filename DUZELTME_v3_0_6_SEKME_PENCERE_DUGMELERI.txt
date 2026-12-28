@@ -1,0 +1,12 @@
+BİLİRKİŞİ PRO — v3.0.6
+Sekme penceresi başlık düğmeleri standardı
+
+- Sekme/açılır pencerelerin başlık alanı ana uygulamanın koyu lacivert başlık rengi ve altın ayırıcı çizgisiyle eşitlendi.
+- Küçült, büyüt/geri yükle ve kapat düğmeleri ana pencereyle aynı 42x40 ölçüye alındı.
+- Metin karakteri yerine ana penceredeki gibi beyaz çizgisel Path simgeleri kullanıldı.
+- Büyütme simgesi pencere durumu değiştiğinde otomatik güncellenir.
+- Kapat düğmesinde kırmızı hover/pressed vurgusu, diğer düğmelerde ana arayüzle aynı mavi hover vurgusu kullanılır.
+- Düğmelerin hit-test alanları başlık çubuğunda çalışacak şekilde ayarlandı.
+- Tüm ProChrome.Show kullanan sekme pencerelerine ortak uygulandı.
+
+Kontrol notu: Kaynak değişikliği statik olarak kontrol edildi. Bu Linux ortamında Windows WPF/.NET Framework derlemesi çalıştırılamadı; DERLE.bat Windows üzerinde çalıştırılmalıdır.

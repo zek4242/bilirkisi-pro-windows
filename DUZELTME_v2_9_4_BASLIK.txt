@@ -1,0 +1,6 @@
+BİLİRKİŞİ PRO — v2.9.4
+
+Mesajlaşma Merkezi pencere başlığındaki “124” ibaresi kaldırıldı.
+Diğer uygulama başlıkları, kullanıcı verileri ve veritabanı yapısı değiştirilmedi.
+
+Derleme ve gerçek Windows arayüz testi kullanıcı bilgisayarında yapılmalıdır.

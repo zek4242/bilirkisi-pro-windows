@@ -1,0 +1,63 @@
+BILIRKISI PRO 124 - ROL SISTEMI GUNCELLEMESI
+
+Roller:
+- user: Standart Üye
+- admin: Yönetici
+- proadmin: Pro Yönetici
+
+74835 sicili uygulama açılışında otomatik olarak proadmin rolüne sabitlenir.
+Yönetici yetkisi için özel aktivasyon paketi veya aktivasyon dosyası aranmaz.
+Girişte sicil numarası ve ilgili hesabın parolası doğrulanır.
+
+Pro Yönetici:
+- Yalnızca Sıra Kimde? menüsünü görür.
+- Ana dosya, ödeme, dışa aktarma, yönetim paneli ve ayar menüleri gizlidir.
+- Sıra Kimde ekranında görüntüleme ve kaydetme yapabilir.
+- Oturumu kapatmak için Çıkış seçeneği bulunur.
+
+Yönetici:
+- Normal uygulama özellikleri ve Yönetim Paneli erişimi vardır.
+- Üye Yönetimi > Rol ve Yönetici Sicilleri sekmesinden Standart Üye, Yönetici ve Pro Yönetici rolü atanabilir.
+- 74835 sicili Pro Yönetici olarak sabitlenmiştir.
+
+Sol menü:
+- Dikey kaydırma çubuğu gizlenmiştir.
+- Menü düğmeleri ekran yüksekliğine göre küçültülür.
+
+ÖNEMLI MEVCUT MIMARI SINIRI:
+PRO 124'ün bu kaynak sürümünde yerel_data_owner kontrolü tek sicilin yerel dosya veritabanına sahip olmasını zorunlu tutar. Bu koruma kaldırılmadı; böylece bir hesabın diğer kullanıcının dosyalarına istemeden erişmesi önlenir. Rol ataması yerel users tablosunda tutulur. Farklı sicillerin aynı kurulumda ayrı ayrı oturum açıp merkezi üyelik gibi çalışması için kullanıcı bazlı veri sahipliği veya merkezi sunucu/API mimarisi ayrıca tasarlanmalıdır.
+
+Derleme:
+Bu çalışma ortamında Windows/.NET derleyicisi bulunmadığından Windows üzerinde DERLE.bat çalıştırılarak son derleme testi yapılmalıdır.
+
+
+DUZELTILMIS ROL MATRISI (v5):
+- Standart Üye (user): normal dosya takip özellikleri. Sıra Kimde ve Yönetim Paneli yok.
+- Yönetici (admin): normal dosya takip özellikleri + Sıra Kimde. Yönetim Paneli yok.
+- Pro Yönetici (proadmin): uygulamanın tüm özellikleri; normal dosya takibi, Sıra Kimde, Yönetim Paneli, üye/rol yönetimi ve Pro Yönetici araçları.
+- 74835 sicili proadmin olarak sabitlenir.
+- Özel yönetici aktivasyon paketi aranmaz.
+- Yönetim Paneli ve gelişmiş yönetim ayarları yalnızca Pro Yönetici rolüne açıktır.
+
+
+v6 - SOL MENU VE UYE OLUSTURMA:
+- Adalet Bakanligi amblemi sol menunun ustune alindi.
+- Menu orta alana tasindi; hesap bilgisi ve Bilirkisi PRO alt bolumde kaldi.
+- Menu dugmeleri pencere yuksekligine gore buyutulup kucultulur.
+- Uyelik yonetimine '+ Uye Ekle' sekmesi eklendi.
+- Pro Yonetici sicil, gecici sifre ve rol belirleyerek hesap olusturabilir.
+- Yeni hesap must_change_password=1 olarak kaydedilir.
+- Ilk giriste gecici sifre dogrulaninca yeni sifre belirleme ekrani zorunlu acilir; sifre kaydedilince kullanici uygulamaya devam eder.
+- Giris ekranindan serbest 'Yeni Hesap Olustur' kaydi kaldirildi.
+- Birden fazla uye ayni kurulumun yerel dosya veritabanini paylasir; onceki tek-sicil local_data_owner kilidi girisi engellemesin diye kaldirildi.
+
+
+v6 test senaryolari:
+1. Sol menude Adalet Bakanligi muhru ustte, ana menuler ortada, sicil ve Bilirkisi PRO alt bolumde gorunmeli.
+2. Pencere yuksekligi degistiginde menu dugmeleri otomatik boyutlanmali; kaydirma cubugu gorunmemeli.
+3. Pro Yonetici > Yonetim Paneli > Uye Yonetimi > + Uye Ekle ekranindan sicil, gecici sifre ve rol ile hesap olusturulmali.
+4. Yeni uye gecici sifreyle ilk giris yaptiginda yeni sifre belirleme penceresi zorunlu acilmali.
+5. Yeni sifre kaydedilmeden ana uygulamaya giris yapilamamali.
+6. Yeni sifre kaydedildikten sonra uye uygulamaya girebilmeli; sonraki girislerinde yeni sifresi kullanilmali.
+7. Uye listesinde ilk giris bekleyen hesaplar durum bilgisiyle gorunmeli.
+8. Serbest uye kaydi login ekraninda bulunmamali; hesaplar Pro Yonetici tarafindan olusturulmali.

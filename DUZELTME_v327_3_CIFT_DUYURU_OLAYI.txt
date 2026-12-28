@@ -1,0 +1,22 @@
+BİLİRKİŞİ PRO — v327.3
+Çift Duyurular sekmesi olay işleyicisi düzeltmesi
+
+Kök neden:
+Messaging.cs içinde broadcastTab.Click olayı iki ayrı yerde kaydedilmişti.
+İlk işleyici duyuru sekmesine tıklandığında duyuru satırını seçiyor ve içerik panelini
+açıyordu. İkinci işleyici ise yeni sekme izolasyonunu uyguluyordu. İki işleyicinin
+birlikte çalışması, sekme değişiminde eski duyuru panelinin yeniden açılmasına yol açabiliyordu.
+
+Düzeltme:
+- İlk/eskimiş broadcastTab.Click işleyicisi kaldırıldı.
+- Tek bir sekme işleyicisi bırakıldı.
+- Okunmamış duyuruları okundu işaretleme ve gönderenin kendi duyurularını
+  broadcast_reads tablosunda işaretleme işlemleri tek işleyiciye taşındı.
+- Sekme değişiminde eski ListBox seçimi olay korumasıyla temizleniyor.
+- Duyuru kayıtları silinmiyor.
+
+Doğrulama:
+- broadcastTab.Click kayıt sayısı: 1
+- chatsTab.Click kayıt sayısı: 1
+- SelectionChanged koruması mevcut.
+- Windows WPF derlemesi bu ortamda çalıştırılamadı.

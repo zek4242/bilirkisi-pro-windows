@@ -1,0 +1,17 @@
+BILIRKISI PRO 124 v2.9.0 - MESAJLASMA ARAYUZU
+
+- Mesajlasma merkezi, kullanicinin paylastigi WhatsApp benzeri ornek duzene yaklastirildi.
+- Sol panel ust sirasi arama + Yeni Mesaj seklinde duzenlendi.
+- Sohbetler / Toplu Bildirimler sekmeleri gorsel olarak yenilendi.
+- Sohbet basligina avatar, kisi adi ve sicil/cevrimici bilgisi eklendi.
+- Mesajlasma alani koyu lacivert zemin ve daha kompakt sohbet kartlariyla duzenlendi.
+- Gonder butonu simge tabanli ve daha kompakt hale getirildi.
+- Tekil mesaj silme: menu secildiginde dogrudan silinir; ek onay sorulmaz.
+- Duyuru silme: menu secildiginde dogrudan silinir; ek onay sorulmaz.
+- Sol sohbet listesinde kisiye sag tik > Sohbeti Sil: iki taraf arasindaki ozel sohbet kayitlari dogrudan silinir; ayrintili onay penceresi gosterilmez.
+- Silme islemlerinde hata olursa hata mesaji gosterilmeye devam eder.
+- Duyurularin 7 gun sonra otomatik temizlenmesi korunmustur.
+- Kullanici ve dosya verileri icin herhangi bir sifirlama/migration yapilmamistir.
+
+TEST SINIRI
+Bu calisma kaynak paketi uzerinde yapilmistir. Windows .NET Framework WPF derlemesi ve gercek Windows UI testi bu ortamda calistirilamadi. Windows'ta DERLE.bat ile derleme yapilip DERLEME.log kontrol edilmelidir.

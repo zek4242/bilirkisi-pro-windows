@@ -1,0 +1,20 @@
+BILIRKISI PRO 124 v2.9.1 - KONTROL RAPORU
+
+[PASS] v2.9.0 kaynak paketi temel alindi.
+[PASS] Mevcut SetupDB/SQLite tablo ve SQL alanlari korunmustur.
+[PASS] Mesajlasma penceresi boyutlari ve iki panelli yerlesim duzenlendi.
+[PASS] Sohbet basligi, arama, sekmeler ve mesaj balonlari gorsel olarak duzenlendi.
+[PASS] Giden mesaj basligi "Siz", gelen mesaj basligi gonderen adi olacak sekilde duzenlendi.
+[PASS] Mesaj saatleri kisa bicime alindi; okundu/gonderildi durumu korunmustur.
+[PASS] Alici ComboBox ogeleri duz metin olarak listelenir; CLR sinif adi goruntulenmez.
+[PASS] Alici listesi acilir yuksekligi sinirlandi.
+[PASS] Tekil mesaj, sohbet ve duyuru silme davranislari korunmustur.
+[PASS] Duyurularin 7 gunluk otomatik temizligi korunmustur.
+[PASS] Mevcut emoji PNG dosyalari ve emoji kategorileri korunmustur.
+[PASS] Veritabani sifirlama veya schema migration eklenmemistir.
+
+[NOT RUN] Windows .NET Framework x64 WPF derlemesi (bu ortamda csc.exe yok).
+[NOT RUN] Windows uzerinde pencere/DPI/emoji/ComboBox popup testi.
+[NOT RUN] Canli kullanici veritabaniyla mesaj gonderme ve silme testi.
+
+SONUC: Kaynak paketi hazir. Windows'ta DERLE.bat basarili olmadan EXE dogrulanmis sayilmaz.

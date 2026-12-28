@@ -1,0 +1,6 @@
+v3.1.8 - Sol panel altindaki sohbet sayaci okunabilirligi
+- Sohbet ve ozel okunmamis sayaci 9 punto yerine 12 punto yapildi.
+- Yazi agirligi SemiBold ve metin rengi daha acik hale getirildi.
+- Alt bilgi alani yuksekligi ve ic bosluklari artirildi.
+Kaynak: v317 toplu sohbet silme surumu.
+Windows derleme ve calisma testi kullanici bilgisayarinda yapilmalidir.

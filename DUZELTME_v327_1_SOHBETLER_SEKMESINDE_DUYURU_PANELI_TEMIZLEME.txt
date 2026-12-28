@@ -1,0 +1,17 @@
+BİLİRKİŞİ PRO — v327.1
+Mesajlaşma sekme geçişi düzeltmesi
+
+Sorun: Duyurular sekmesinde açık olan duyuru sağ paneli, Sohbetler sekmesine geçildiğinde sağ panelde kalabiliyordu. Özellikle sohbet listesi boşsa veya seçim olayı tetiklenmiyorsa eski duyuru içeriği ekranda asılı kalıyordu.
+
+Düzeltme:
+- Sohbetler sekmesine basıldığında önce sağ mesaj paneli temizlenir.
+- Seçili duyuru/sohbet kimliği sıfırlanır.
+- Mesaj balonları ve arama eşleşmeleri temizlenir.
+- Mesaj yazma alanı gizlenir.
+- Başlık ve avatar nötr duruma döner.
+- Varsa ilk özel sohbet daha sonra normal seçim olayıyla açılır.
+- Duyuru kayıtları veritabanından silinmez; Duyurular sekmesine dönüldüğünde görünmeye devam eder.
+
+Veri güvenliği: Bu düzeltme yalnızca arayüz durumunu değiştirir. Mesaj veya duyuru kayıtlarını silmez.
+
+Test: Kaynak değişikliği ve ZIP bütünlüğü kontrol edildi. Bu ortamda Windows WPF derlemesi/çalıştırma testi yapılamadı.

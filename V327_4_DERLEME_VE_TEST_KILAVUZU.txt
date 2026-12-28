@@ -1,0 +1,30 @@
+BILIRKISI PRO 124 — v327.4
+WINDOWS DERLEME VE TEST KILAVUZU
+
+DERLEME
+1. ZIP'i Windows bilgisayarda tamamen bir klasore cikartin.
+2. V327_4_WINDOWS_DERLEME.bat dosyasini calistirin.
+3. Basarili derlemede Bilirkisi_PRO124_Setup.exe ve SHA256 dosyasi olusur.
+4. Hata olursa DERLEME.log dosyasini saklayin.
+
+BU SURUMDE
+- Sohbetler/Duyurular sekme gecisinde panelin temizlenmesi.
+- Duyurular sekmesi Click olayinin cift kaydinin kaldirilmasi.
+- Duyuru okundu durumunun korunmasi.
+- 7 gunluk duyuru saklama kontrolunun korunmasi.
+- Karsilama saati:
+  00:00-05:59  Iyi Geceler
+  06:00-17:59  Iyi Gunler
+  18:00-23:59  Iyi Aksamlar
+
+TEST
+- Windows derlemesinden sonra uygulamayi acin.
+- Giris yapip Mesajlarim ekranini acin.
+- Duyurular sekmesinden Sohbetler sekmesine gecin; eski duyuru balonlari kalmamali.
+- Sohbetler'den Duyurular'a gecin; duyurular yalnizca bu sekmede gorunmeli.
+- Liste bosken sag panel bos/nötr kalmali.
+- Windows saatini test icin farkli araliklara alip karsilama metnini dogrulayin.
+
+DURUM
+Kaynak/ZIP kontrolleri yapildi. Bu Linux ortaminda Windows WPF derleyicisi bulunmadigindan
+EXE derlemesi ve gercek GUI testi yapilmadi. Bu paket kaynak ZIP'idir, EXE degildir.

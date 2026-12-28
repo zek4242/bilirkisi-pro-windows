@@ -1,0 +1,24 @@
+BILIRKISI PRO 124 v2.8.9 - KONTROL RAPORU
+
+KAYNAK KONTROLLER
+[PASS] App altindaki XAML dosyalari XML olarak parse edildi.
+[PASS] C# dosyalarinda yorum/string/char alanlari disinda parantez ve blok dengesi kontrol edildi.
+[PASS] Sol sohbet arama alani TextAlignment.Center ve VerticalContentAlignment.Center kullaniyor.
+[PASS] Sohbet ici arama alani ortali.
+[PASS] Mesajlasma penceresi ekran calisma alanina gore kompakt boyutlandiriliyor.
+[PASS] Uc nokta menu konumu sag kenar hedeflerinde sola acilacak sekilde degistirildi.
+[PASS] Tekil mesaj, duyuru ve tum sohbet silme onaylari ProDialog temali pencereye alindi.
+[PASS] Alici ComboBox acilir liste yuksekligi sinirlandi ve koyu tema stilleri eklendi.
+[PASS] Iki rol degistirme penceresinde native ComboBox yerine koyu temali ListBox kullanildi.
+[PASS] Uye yonetimi acikken CenterScroll devre disi; cikista Auto olarak geri aliniyor.
+[PASS] Sira Kimde pencere boyutlari kompaktlastirildi.
+[PASS] Justice gorselinde ClipToBounds kapatildi.
+[PASS] Duyuru 7 gun temizleme ve sohbet silme SQL izolasyon testi izole SQLite veritabaninda gecti.
+
+TEST SINIRLARI
+[NOT RUN] Windows .NET Framework 4.x WPF derlemesi: mevcut ortam Windows/csc.exe icermiyor.
+[NOT RUN] Gercek Windows DPI, pencere kenari, popup ve fare etkilesim testi.
+[NOT RUN] Gercek kullanici veritabaniyla canli test yapilmadi.
+
+SONUC
+Kaynak kodu ve izole SQL davranisi kontrolleri gecti. Windows'ta DERLE.bat calistirilip DERLEME.log incelenmeden EXE derlemesi veya tum arayuz davranisi dogrulanmis sayilmaz.

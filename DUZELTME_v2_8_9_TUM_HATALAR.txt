@@ -1,0 +1,35 @@
+BILIRKISI PRO 124 - v2.8.9
+KULLANICI EKRAN GORUNTULERINE GORE EK DUZELTMELER
+
+TEMEL
+- v2.8.8 kaynak paketi temel alinmistir.
+- Mevcut kullanici, dosya ve mesaj veritabani semasi degistirilmemistir.
+
+MESAJLASMA
+- Sol taraftaki kisi/sicil arama alani yatay ve dikey ortalanacak sekilde duzenlendi.
+- Sohbet ici arama alani da ortali hale getirildi.
+- Mesajlasma penceresi ekran calisma alanina gore daha kompakt boyutlandirildi.
+- Sag taraftaki uc nokta menulerinin sola acilmasi saglandi; ekran kenarindan tasma riski azaltildi.
+- Tekil mesaj ve sohbetin tamami silme onaylari Windows standart beyaz MessageBox yerine Bilirkisi PRO temali onay penceresine alindi.
+- Duyuru silme onayi da ayni temali pencereye alindi.
+- Yeni mesaj alici listesinin acilir liste yuksekligi sinirlandi ve koyu tema renkleri verildi.
+- Mevcut kopyalama, tekil mesaj silme ve sohbetin tamami silme islevleri korundu.
+
+ROL YONETIMI
+- Rol degistirme pencerelerindeki native ComboBox kaldirildi. Beyaz secim alani/kontrast hatasini onlemek icin koyu temali uc secenekli ListBox kullanildi.
+- Secili rol altin yazi ve mavi secim zeminiyle gosterilir.
+- Kaydet ve Iptal butonlari korunarak pencere yuksekligi seceneklere gore artirildi.
+- Pro Yonetici yetki kontrolu ve 74835 sabit hesap korumasi korundu.
+
+SIRA KIMDE / PENCERE
+- Sira Kimde penceresi daha kompakt genislik/yukseklik ve calisma alani sinirlariyla ayarlandi.
+- ESC ile kapatma ProChrome ortak davranisi uzerinden korunuyor.
+
+YONETIM PANELI / SOL GORSEL
+- Uye yonetimi acikken ana icerik kaydirma cubugu devre disi; panelden cikista eski davranis geri yuklenir.
+- Sol alttaki Adalet heykeli gorselinin kirpilmasi engellendi.
+- Surum etiketi 2.8.9 olarak guncellendi.
+
+NOT
+- Windows WPF arayuz testi ve .NET Framework 4.x derlemesi Linux calisma ortaminda yapilamamistir.
+- Bu nedenle paket kaynak kodu guncellenmis ve statik kontrollerden gecmistir; Windows derlemesi/EXE basarisi olarak sunulmamaktadir.

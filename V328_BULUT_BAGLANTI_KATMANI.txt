@@ -1,0 +1,26 @@
+BILIRKISI PRO 124 — v328 BULUT BAĞLANTI KATMANI
+
+Kaynak dosya: App/SupabaseClient.cs
+
+Bu sürümde masaüstü kaynaklarına Supabase REST bağlantı sınıfı eklendi:
+- URL ve anon key kaynak koduna gömülmez.
+- Yapılandırma %AppData%\BİLİRKİŞİ PRO\supabase.ini konumundan okunur.
+- Yalnızca HTTPS proje URL'si kabul edilir.
+- TestConnection REST gateway'e salt-okunur GET isteği gönderir.
+- Supabase veritabanına INSERT/UPDATE/DELETE yapmaz.
+- Derleme betiği yeni kaynak dosyasını derlemeye dahil eder.
+
+Yapılandırma dosyası örneği:
+project_url=https://YOUR_PROJECT.supabase.co
+anon_key=YOUR_SUPABASE_ANON_KEY
+
+GÜVENLİK:
+- anon key istemci anahtarıdır; güvenlik RLS politikalarıyla sağlanmalıdır.
+- service_role anahtarı masaüstü veya mobil istemciye kesinlikle konulmaz.
+- Bu sürüm henüz giriş, kullanıcı eşleştirme veya veri senkronizasyonu yapmaz.
+- Canlı bağlantı testi için gerçek proje URL'si ve anon key gereklidir.
+
+TEST DURUMU:
+- Kaynak dosyası oluşturuldu.
+- DERLE.bat içine eklendi.
+- Bu ortamda Windows .NET Framework derleyicisi bulunmadığından derleme çalıştırılmadı.
