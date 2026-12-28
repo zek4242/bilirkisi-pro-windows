@@ -1,49 +1,100 @@
-name: Build Bilirkişi PRO Windows Installer
+name: Build and publish Bilirkişi PRO Windows Installer
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  build-and-publish:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Build installer using the project's verified build script
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw ".\VERSION.txt").Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "VERSION.txt must contain a version like 3.6.12"
+          }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Build installer
         shell: cmd
         run: |
           call DERLE.bat < NUL
           if not exist BilirkisiPro_Kurulum.exe exit /b 1
 
-      - name: Verify installer and calculate SHA256
+      - name: Prepare versioned release files
+        id: prepare
         shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
         run: |
-          $exe = Resolve-Path ".\\BilirkisiPro_Kurulum.exe"
-          $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash
-          "$hash  BilirkisiPro_Kurulum.exe" | Set-Content -Encoding ascii ".\\BilirkisiPro_Kurulum.exe.sha256"
-          Get-Item $exe | Format-List Name,Length,LastWriteTime
-          Get-Content ".\\BilirkisiPro_Kurulum.exe.sha256"
+          $ErrorActionPreference = "Stop"
+          $versionedExe = "BilirkisiPro_Kurulum_v$env:APP_VERSION.exe"
+          Copy-Item ".\BilirkisiPro_Kurulum.exe" ".\$versionedExe" -Force
+          $hash = (Get-FileHash -Algorithm SHA256 ".\$versionedExe").Hash.ToLowerInvariant()
+          "$hash  $versionedExe" | Set-Content -Encoding ascii ".\$versionedExe.sha256"
+          "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "versioned_exe=$versionedExe" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 
-      - name: Read product version
-        id: version
+      - name: Publish installer and manifest to Supabase Storage
+        if: success()
         shell: pwsh
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          EXE_NAME: ${{ steps.prepare.outputs.versioned_exe }}
+          EXE_SHA256: ${{ steps.prepare.outputs.sha256 }}
         run: |
-          $version = (Get-Content -Raw ".\\VERSION.txt").Trim()
-          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          $ErrorActionPreference = "Stop"
+          if ([string]::IsNullOrWhiteSpace($env:SUPABASE_URL) -or
+              [string]::IsNullOrWhiteSpace($env:SUPABASE_SERVICE_ROLE_KEY)) {
+            throw "Required Supabase Actions secrets are missing."
+          }
 
-      - name: Publish EXE as downloadable build artifact
+          $base = $env:SUPABASE_URL.TrimEnd("/")
+          $headers = @{
+            apikey = $env:SUPABASE_SERVICE_ROLE_KEY
+            Authorization = "Bearer $env:SUPABASE_SERVICE_ROLE_KEY"
+            "x-upsert" = "true"
+          }
+
+          $exePath = ".\$env:EXE_NAME"
+          $exeUri = "$base/storage/v1/object/app-updates/$([uri]::EscapeDataString($env:EXE_NAME))"
+          Invoke-RestMethod -Method Post -Uri $exeUri -Headers $headers `
+            -ContentType "application/octet-stream" -InFile $exePath | Out-Null
+
+          $manifest = @{
+            latest_version = $env:APP_VERSION
+            download_url = "$base/storage/v1/object/public/app-updates/$([uri]::EscapeDataString($env:EXE_NAME))"
+            sha256 = $env:EXE_SHA256
+            notes = "Bilirkişi PRO v$($env:APP_VERSION) güncellemesi."
+          } | ConvertTo-Json -Depth 5
+
+          $manifestPath = Join-Path $env:RUNNER_TEMP "latest.json"
+          [System.IO.File]::WriteAllText($manifestPath, $manifest, [System.Text.UTF8Encoding]::new($false))
+          $manifestUri = "$base/storage/v1/object/app-updates/latest.json"
+          Invoke-RestMethod -Method Post -Uri $manifestUri -Headers $headers `
+            -ContentType "application/json" -InFile $manifestPath | Out-Null
+
+          Write-Host "Supabase release published: v$env:APP_VERSION"
+
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: BilirkisiPro_Kurulum_v${{ steps.version.outputs.version }}
           path: |
-            BilirkisiPro_Kurulum.exe
-            BilirkisiPro_Kurulum.exe.sha256
+            BilirkisiPro_Kurulum_v${{ steps.version.outputs.version }}.exe
+            BilirkisiPro_Kurulum_v${{ steps.version.outputs.version }}.exe.sha256
           if-no-files-found: error
           retention-days: 30
