@@ -973,10 +973,13 @@ partial class Pilot
     void RenderBroadcast(Panel body)
     {
         if (!authenticated || !IsProAdmin()) return;
-        body.Children.Add(InfoCard("TOPLU BİLDİRİM VE SİCİLE MESAJ", "Pro Yönetici bu ekrandan tek bir sicile özel mesaj veya tüm üyelere toplu bildirim gönderebilir."));
+        body.Children.Add(InfoCard("GÜNCELLEME DUYURULARI VE TOPLU BİLDİRİM", "Buradan sürüm yeniliklerini ve önemli bilgilendirmeleri yayınlayabilirsiniz. Kullanıcılar başarılı girişten sonra yeni duyuruyu açılır pencerede görür."));
         var form = new Border { Background = B("#102B40"), BorderBrush = B("#294A62"), BorderThickness = new Thickness(1),
             CornerRadius = new CornerRadius(12), Padding = new Thickness(14,12,14,12), Margin = new Thickness(0,4,0,6) };
         var p = new StackPanel(); form.Child = p;
+        p.Children.Add(Label("Duyuru başlığı", white, 13));
+        var subject = new TextBox { Height = 38, FontSize = 14, Text = "Yapılan Güncellemeler", Padding = new Thickness(9,5,9,5), Margin = new Thickness(0,3,0,8) };
+        p.Children.Add(subject);
         p.Children.Add(Label("Alıcı seçimi", white, 13));
         var recipient = new ComboBox { Height = 38, FontSize = 14, Margin = new Thickness(0,3,0,8) };
         recipient.Items.Add("Tüm üyelere toplu bildirim gönder");
@@ -993,27 +996,63 @@ partial class Pilot
         send.Click += (s,e) => {
             try {
                 if (!authenticated || !IsProAdmin()) throw new Exception("Bu işlem yalnızca Pro Yönetici tarafından yapılabilir.");
-                string choice = Convert.ToString(recipient.SelectedItem), text = message.Text.Trim();
-                if (text.Length == 0) throw new Exception("Mesaj metni zorunludur.");
-                if (text.Length > 10000) throw new Exception("Mesaj en fazla 10000 karakter olabilir.");
+                string choice = Convert.ToString(recipient.SelectedItem), text = message.Text.Trim(), title = subject.Text.Trim();
+                if (title.Length == 0) throw new Exception("Duyuru başlığı zorunludur.");
+                if (title.Length > 160) throw new Exception("Başlık en fazla 160 karakter olabilir.");
+                if (text.Length == 0) throw new Exception("Duyuru metni zorunludur.");
+                if (text.Length > 10000) throw new Exception("Duyuru en fazla 10000 karakter olabilir.");
                 string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
                 if (recipient.SelectedIndex == 0) {
                     var users = SetupDB.Q("SELECT name FROM users WHERE name<>? ORDER BY CAST(name AS INTEGER), name", sessionName);
                     if (users.Rows.Count == 0) throw new Exception("Bildirim gönderilecek başka üye bulunamadı.");
                     foreach (DataRow user in users.Rows)
                         SetupDB.Q("INSERT INTO messages(sender_sicil,recipient_sicil,subject,body,created_at,is_broadcast) VALUES(?,?,?,?,?,1)",
-                            sessionName, Convert.ToString(user[0]), "Mesaj", text, now);
-                    ProDialog.Show(w, users.Rows.Count + " üyeye toplu bildirim gönderildi.");
+                            sessionName, Convert.ToString(user[0]), title, text, now);
+                    ProDialog.Show(w, "'" + title + "' başlıklı duyuru " + users.Rows.Count + " üyeye yayınlandı.");
                 } else {
                     string to = choice.Split(' ')[0];
                     if (SetupDB.Q("SELECT name FROM users WHERE name=?", to).Rows.Count != 1) throw new Exception("Seçilen sicil bulunamadı.");
                     SetupDB.Q("INSERT INTO messages(sender_sicil,recipient_sicil,subject,body,created_at,is_broadcast) VALUES(?,?,?,?,?,0)",
-                        sessionName, to, "Mesaj", text, now);
-                    ProDialog.Show(w, "Mesaj " + to + " siciline gönderildi.");
+                        sessionName, to, title, text, now);
+                    ProDialog.Show(w, "'" + title + "' başlıklı mesaj " + to + " siciline gönderildi.");
                 }
-                message.Clear(); recipient.SelectedIndex = 0;
+                message.Clear(); subject.Text = "Yapılan Güncellemeler"; recipient.SelectedIndex = 0;
             } catch (Exception ex) { ProDialog.Show(w, ex.Message); }
         };
         body.Children.Add(form);
     }
+    // Girişten sonra okunmamış yönetici duyurusunu bir kez açar.
+    void ShowPendingAdminAnnouncement()
+    {
+        if (!authenticated) return;
+        try
+        {
+            PurgeExpiredBroadcasts();
+            var rows = SetupDB.Q("SELECT id,subject,body,created_at FROM messages WHERE recipient_sicil=? AND is_broadcast=1 AND (read_at IS NULL OR read_at='') ORDER BY id DESC LIMIT 1", sessionName);
+            if (rows.Rows.Count == 0) return;
+            var row = rows.Rows[0];
+            string id = Convert.ToString(row["id"]);
+            var d = new Window { Owner=w, Title="Bilirkişi PRO • Duyuru", Width=610, Height=500, MinWidth=520, MinHeight=390,
+                Background=B("#081C2D"), Foreground=white, WindowStartupLocation=WindowStartupLocation.CenterOwner,
+                ResizeMode=ResizeMode.CanResize, ShowInTaskbar=false };
+            d.Resources.MergedDictionaries.Add(w.Resources);
+            var root = new DockPanel { Margin=new Thickness(20) }; d.Content=root;
+            var footer = new StackPanel { Orientation=Orientation.Horizontal, HorizontalAlignment=HorizontalAlignment.Right, Margin=new Thickness(0,14,0,0) };
+            DockPanel.SetDock(footer,Dock.Bottom); root.Children.Add(footer);
+            var read = Button("Okudum, Kapat"); read.Width=150; read.Height=40; read.Background=B("#008C80");
+            read.Click+=(a,b)=>{ SetupDB.Q("UPDATE messages SET read_at=? WHERE id=? AND recipient_sicil=?",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),id,sessionName); UpdateBell(); d.DialogResult=true; };
+            footer.Children.Add(read);
+            var content = new StackPanel(); root.Children.Add(content);
+            content.Children.Add(Label("BİLİRKİŞİ PRO  /  YÖNETİCİ DUYURUSU",gold,11));
+            var title=Label(Convert.ToString(row["subject"]),white,25); title.FontWeight=FontWeights.Bold; title.Margin=new Thickness(0,8,0,4); content.Children.Add(title);
+            content.Children.Add(Label(Convert.ToString(row["created_at"]),B("#A9C0D0"),11));
+            content.Children.Add(new Border{Height=2,Background=B("#B58B36"),Margin=new Thickness(0,14,0,14)});
+            var text=new TextBox{Text=Convert.ToString(row["body"]),IsReadOnly=true,AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,
+                VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Background=B("#102B40"),Foreground=white,BorderBrush=B("#294A62"),
+                Padding=new Thickness(14),FontSize=14,MinHeight=220}; content.Children.Add(text);
+            ProChrome.Show(d);
+        }
+        catch (Exception ex) { try { File.AppendAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Bilirki PRO","Duyuru.log"),DateTime.Now+" | "+ex+Environment.NewLine); } catch {} }
+    }
+
 }

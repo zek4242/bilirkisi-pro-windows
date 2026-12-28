@@ -1,0 +1,22 @@
+BILIRKISI PRO v3.6.12 GERCEK GUNCELLEME PAKETI
+
+Bu paket yalnızca VERSION.txt değişikliği değildir. Kaynak kodunda:
+- Sürüm kontrolü yeni EXE'yi Supabase'den indirir.
+- HTTPS/aynı proje alan adı kontrolü yapılır.
+- SHA256 doğrulaması zorunludur; eşleşmeyen EXE çalıştırılmaz.
+- Doğrulanan kurulum sihirbazı başlatılır ve uygulama kapanır.
+- Kurulum öncesi pilot.db SQLite snapshot ile yedeklenir.
+- Güncelleme sırasında mevcut pilot.db artık silinmez; eski AppData DB varsa taşınır.
+- GitHub Actions EXE'yi derleyip SHA256 ile Supabase app-updates bucket'ına ve latest.json manifestine otomatik yayınlar.
+
+UYGULAMA:
+1) ZIP içeriğini mevcut GitHub Desktop repository klasörüne çıkarın ve dosyaların üzerine yazın.
+2) VERSION.txt 3.6.12 olmalıdır.
+3) GitHub Desktop'ta değişiklikleri inceleyin, Commit ve Push yapın.
+4) Actions'ta Build ve Publish adımlarının yeşil olduğunu doğrulayın.
+5) Supabase Storage/app-updates içinde BilirkisiPro_Kurulum_v3.6.12.exe ve latest.json oluştuğunu doğrulayın.
+6) Önce ayrı bir test bilgisayarında v3.6.11 üzerinden Ayarlar > Sürümü kontrol et > İndir ve kur akışını deneyin.
+7) Kurulum öncesi ve sonrası Veritabani/pilot.db dosyasını ve yedek klasörünü kontrol edin.
+
+DURUM:
+Bu çalışma ortamında Windows .NET Framework derleyicisi bulunmadığından EXE derlemesi burada yapılmadı. GitHub Actions Windows runner derlemesi zorunludur. Gerçek kullanıcı dağıtımından önce ayrı test bilgisayarında güncelleme ve veri koruma testi tamamlanmalıdır.
